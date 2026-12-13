@@ -16,8 +16,10 @@ Landing page de venda do **plano de saúde pet da Care** (cães e gatos), feita 
 ## O que tem na página
 
 1. **Topo:** "O melhor plano de saúde pet", campo "Como se chama seu pet?" e etiqueta "A partir de R$ 29,90/mês" (o preço fica só na etiqueta).
-   - Computador: igual ao Figma (texto à esquerda, foto à direita, duas patinhas turquesa), com faixa amarela em "de saúde pet" e a etiqueta no canto superior esquerdo da foto.
-   - Celular: tudo centralizado e todo azul, foto quadrada e etiqueta no canto inferior esquerdo.
+   - Computador: igual ao Figma (texto à esquerda, foto à direita, duas patinhas turquesa), com faixa amarela em "de saúde pet".
+   - Celular: tudo centralizado e todo azul, com a mesma faixa amarela e foto quadrada.
+   - A etiqueta fica presa no canto superior esquerdo da foto por um pino e um cordão curto, balança de leve e se endireita ao passar o mouse.
+   - O botão amarelo do campo tem seta azul-marinho e vira "Ver planos" quando o nome é digitado.
 2. **Faixa corrida** com os diferenciais (sem coparticipação, mesmo preço para qualquer raça, telemedicina 24h…).
 3. **Números:** +300 clínicas, telemedicina 24h, 8 estados, 0% de coparticipação.
 4. **Planos:** Fast, Clássico, Plus (destaque), Premium e Max, com troca de cão/gato e de idade (0 a 5, 6 a 9, 10 a 14 anos).

@@ -83,7 +83,10 @@ const PRECO_MIN = brl(Math.min(...PLANOS.map(p => p.precos[0])));
 function Selo() {
   return (
     <div className="lp-selo" role="img" aria-label={`A partir de R$ ${PRECO_MIN} por mês`}>
-      <span className="lp-selo-furo" /><span><small>A partir de</small><b>R$ {PRECO_MIN}<i>/mês</i></b></span>
+      {/* etiqueta presa no quadrado: ilhós + cordão até o furo */}
+      <span className="lp-selo-pino" aria-hidden="true" />
+      <svg className="lp-selo-fio" viewBox="0 0 24 10" aria-hidden="true"><path d="M3.3 3.3Q12 8 21.8 3.2" /></svg>
+      <span className="lp-selo-tag"><span className="lp-selo-furo" /><span><small>A partir de</small><b>R$ {PRECO_MIN}<i>/mês</i></b></span></span>
     </div>
   );
 }

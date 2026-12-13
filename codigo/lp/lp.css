@@ -48,8 +48,9 @@
 .lp-hero-copy { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .lp-eyebrow { font-weight: 500; font-size: 15px; line-height: 1.35; color: var(--navy); }
 .lp-h1 { font-family: var(--f-display); font-weight: 600; font-size: 46px; line-height: .98; letter-spacing: -.074em; text-wrap: balance; }
-/* "de saúde pet": azul; no desktop ganha a faixa amarela */
-.lp-h1 em { font-style: normal; color: inherit; }
+/* "de saúde pet": azul com a faixa amarela (celular e computador) */
+.lp-h1 em { font-style: normal; color: inherit; padding: 0 .04em; margin-left: -.04em; background: linear-gradient(transparent 70%, rgba(255, 190, 0, .6) 70%, rgba(255, 190, 0, .6) 92%, transparent 92%) no-repeat; background-size: 0% 100%; animation: lp-faixa .8s .5s var(--ease-out) forwards; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@keyframes lp-faixa { to { background-size: 100% 100%; } }
 .lp-hero-sub { font-weight: 500; font-size: 16px; line-height: 1.45; color: #3B4683; }
 .lp-hero-sub b { font-weight: 700; color: var(--navy); }
 .lp-hero-price { white-space: nowrap; }
@@ -67,9 +68,13 @@
   font-family: var(--f-display); font-size: 17px; letter-spacing: -.02em;
 }
 .lp-field input::placeholder { color: var(--ink60); }
-.lp-field-go { flex: none; width: 48px; height: 48px; border-radius: 50% !important; background: var(--amber) !important; color: #fff !important; display: grid; place-items: center; transition: transform .2s; }
+.lp-field-go { flex: none; width: 48px; height: 48px; border-radius: 50% !important; background: var(--amber) !important; color: var(--navy) !important; display: grid; place-items: center; transition: transform .2s; box-shadow: 0 6px 14px -6px rgba(15, 27, 105, .45), inset 0 -2px 0 rgba(15, 27, 105, .12); }
 .lp-field-go:active { transform: scale(.94); }
-.lp-field-go[aria-disabled="true"] { opacity: .9; }
+.lp-field-go[aria-disabled="true"] { opacity: 1; }
+/* seta azul-marinho, maior e mais grossa: legível sobre o amarelo */
+.lp-field-go svg { width: 22px; height: 22px; flex: none; transition: transform .25s var(--ease-out); }
+.lp-field-go svg path { stroke-width: 2.6; }
+.lp-field-go:hover svg { transform: translateX(2px); }
 .lp-field-go { transition: width .35s var(--ease-out), padding .35s var(--ease-out), border-radius .35s, color .25s, transform .2s; overflow: hidden; gap: 0; grid-auto-flow: column; }
 .lp-field-go-t { max-width: 0; opacity: 0; white-space: nowrap; font-family: var(--f-body); font-weight: 600; font-size: 15px; letter-spacing: -.01em; transition: max-width .35s var(--ease-out), opacity .25s, margin .35s; }
 .lp-field.is-ready .lp-field-go { width: auto; padding: 0 16px 0 20px !important; border-radius: 999px !important; color: var(--navy) !important; }
@@ -81,14 +86,24 @@
 .lp-hero-clip img { position: absolute; width: 160.45%; max-width: none; height: auto; left: -34.55%; top: -6.29%; }
 .lp-paw { position: absolute; pointer-events: none; user-select: none; height: auto; display: none; }
 
-/* ── Selo "A partir de": etiqueta de preço ── */
-.lp-selo { position: absolute; z-index: 3; left: -14px; bottom: 24px; display: flex; align-items: center; gap: 10px; padding: 11px 20px 11px 30px; background: var(--navy); color: #fff; rotate: -4deg;
-  clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%); border-radius: 0 12px 12px 0; filter: drop-shadow(0 10px 12px rgba(15, 27, 105, .4)); pointer-events: none;
-  animation: lp-selo-in .6s .3s cubic-bezier(.2, 1.3, .4, 1) both; }
-.lp-selo-furo { position: absolute; left: 14px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--amber); }
-.lp-selo small { display: block; font-family: var(--f-body); font-weight: 600; font-size: 12px; color: var(--amber); letter-spacing: -.01em; }
-.lp-selo b { display: block; font-family: var(--f-display); font-weight: 700; font-size: 26px; line-height: .95; letter-spacing: -.05em; white-space: nowrap; }
+/* ── Selo "A partir de": etiqueta presa no canto superior esquerdo do quadrado ──
+   Medidas em em: o tamanho todo vem do font-size (celular 15px, computador escala com --u). */
+.lp-selo { position: absolute; z-index: 3; left: 10px; top: 14px; font-size: 15px; width: 12em; height: 4.2em; pointer-events: none; transform-origin: .33em 1.93em; animation: lp-selo-in .6s .3s cubic-bezier(.2, 1.3, .4, 1) both, lp-balanco 5s 1.2s ease-in-out infinite; }
+.lp-selo-pino { position: absolute; left: 0; top: 1.6em; width: .65em; height: .65em; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 .16em var(--navy), 0 2px 4px rgba(15, 27, 105, .35); z-index: 2; }
+.lp-selo-fio { position: absolute; left: 0; top: 1.6em; width: 2.4em; height: 1em; overflow: visible; z-index: 1; }
+.lp-selo-fio path { fill: none; stroke: var(--navy); stroke-width: 1.4; stroke-linecap: round; }
+.lp-selo-tag { position: absolute; left: 1.1em; top: 0; pointer-events: auto; cursor: default; transition: rotate .45s cubic-bezier(.2, 1.4, .4, 1), scale .45s cubic-bezier(.2, 1.4, .4, 1), filter .3s; display: flex; align-items: center; gap: .65em; padding: .7em 1.3em .7em 1.95em; background: var(--navy); color: #fff; rotate: -6deg; transform-origin: 0 50%;
+  clip-path: polygon(1.15em 0, 100% 0, 100% 100%, 1.15em 100%, 0 50%); border-radius: 0 .8em .8em 0; filter: drop-shadow(0 8px 10px rgba(15, 27, 105, .35)); }
+.lp-selo-furo { position: absolute; left: .82em; top: 50%; width: .55em; height: .55em; margin-top: -.275em; border-radius: 50%; background: var(--amber); box-shadow: inset 0 0 0 .12em rgba(15, 27, 105, .35); }
+.lp-selo small { display: block; font-family: var(--f-body); font-weight: 600; font-size: .8em; color: var(--amber); letter-spacing: -.01em; }
+.lp-selo b { display: block; font-family: var(--f-display); font-weight: 700; font-size: 1.75em; line-height: .95; letter-spacing: -.05em; white-space: nowrap; }
 .lp-selo b i { font-style: normal; font-family: var(--f-body); font-weight: 600; font-size: .46em; margin-left: 3px; opacity: .8; letter-spacing: 0; }
+/* hover: a etiqueta se endireita, cresce um pouco e o furo acende */
+.lp-selo:has(.lp-selo-tag:hover) { animation-play-state: running, paused; }
+.lp-selo-tag:hover { rotate: 2deg; scale: 1.08; filter: drop-shadow(0 14px 18px rgba(15, 27, 105, .45)); }
+.lp-selo-tag:hover .lp-selo-furo { background: #fff; box-shadow: 0 0 0 .2em rgba(255, 190, 0, .55); }
+.lp-selo-furo { transition: background .2s, box-shadow .2s; }
+@keyframes lp-balanco { 0%, 100% { rotate: 0deg; } 50% { rotate: 2.5deg; } }
 @keyframes lp-selo-in { from { opacity: 0; transform: scale(.5) rotate(-12deg); } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -311,8 +326,6 @@
   .lp-hero-copy { align-items: flex-start; gap: calc(18 * var(--u)); }
   .lp-eyebrow { font-size: max(15px, calc(22 * var(--u))); }
   .lp-h1 { font-size: calc(84 * var(--u)); line-height: .94; max-width: calc(560 * var(--u)); }
-  .lp-h1 em { padding: 0 .04em; margin-left: -.04em; background: linear-gradient(transparent 70%, rgba(255, 190, 0, .6) 70%, rgba(255, 190, 0, .6) 92%, transparent 92%) no-repeat; background-size: 0% 100%; animation: lp-faixa .8s .5s var(--ease-out) forwards; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  @keyframes lp-faixa { to { background-size: 100% 100%; } }
   .lp-hero-sub { font-size: max(15px, calc(22 * var(--u))); line-height: 1.4; color: var(--navy); }
   .lp-field { margin-top: calc(22 * var(--u)); height: max(60px, calc(80 * var(--u))); max-width: none; width: max(400px, calc(520 * var(--u))); padding: 0 calc(10 * var(--u)) 0 calc(20 * var(--u)); gap: calc(14 * var(--u)); }
   .lp-field-mark { width: max(24px, calc(30 * var(--u))); }
@@ -322,10 +335,7 @@
   .lp-paw { display: block; z-index: 1; }
   .lp-paw-a { width: calc(97 * var(--u)); left: calc(-26 * var(--u)); top: calc(-24 * var(--u)); transform: rotate(14deg); }
   .lp-paw-b { width: calc(86 * var(--u)); left: calc(-124 * var(--u)); top: calc(112 * var(--u)); transform: rotate(-4deg); }
-  .lp-selo { left: calc(-30 * var(--u)); bottom: auto; top: calc(84 * var(--u)); padding: calc(14 * var(--u)) calc(26 * var(--u)) calc(14 * var(--u)) calc(40 * var(--u)); gap: calc(12 * var(--u)); clip-path: polygon(calc(24 * var(--u)) 0, 100% 0, 100% 100%, calc(24 * var(--u)) 100%, 0 50%); }
-  .lp-selo-furo { left: calc(18 * var(--u)); width: calc(10 * var(--u)); height: calc(10 * var(--u)); margin-top: calc(-5 * var(--u)); }
-  .lp-selo small { font-size: max(12px, calc(15 * var(--u))); }
-  .lp-selo b { font-size: calc(36 * var(--u)); }
+  .lp-selo { font-size: max(14px, calc(17 * var(--u))); left: calc(22 * var(--u)); top: calc(92 * var(--u)); }
 
   /* faixa */
   .lp-mq { margin-top: calc(80 * var(--u)); padding: calc(22 * var(--u)) 0; width: 110%; margin-left: -5%; transform: rotate(-1.5deg); }
