@@ -44,7 +44,6 @@ function Header() {
           <a href="#duvidas">Dúvidas</a>
         </nav>
         <div className="lp-actions">
-          <a href="#lp" className="lp-client" onClick={e => e.preventDefault()}>Área do cliente</a>
           <a href="#contratar" className="lp-cta">Contratar</a>
         </div>
       </div>

@@ -39,12 +39,12 @@ export default function Contratacao({ pet, faixaInicial, onClose }: { pet: strin
           <img src="/assets/lp/logo.webp" alt="Care" width={88} height={30} className="lp-sheet-logo" />
           <span className="lp-sheet-step" aria-hidden="true" />
         </div>
-        <header className="lp-sheet-head">
-          <p className="lp-sheet-kicker">Contratação</p>
-          <h2 id="lp-sheet-t">Escolha o plano {pet ? <>de <span>{pet}</span></> : 'do seu pet'}.</h2>
-        </header>
-
         <div className="lp-sheet-body">
+          <div className="lp-sheet-top">
+          <header className="lp-sheet-head">
+            <p className="lp-sheet-kicker">Contratação</p>
+            <h2 id="lp-sheet-t">Escolha o plano {pet ? <>de <span>{pet}</span></> : 'do seu pet'}.</h2>
+          </header>
           <fieldset className="lp-sheet-idade">
             <legend>Qual a idade{pet ? ` de ${pet}` : ' do pet'}?</legend>
             <div role="radiogroup" aria-label="Idade do pet">
@@ -54,6 +54,7 @@ export default function Contratacao({ pet, faixaInicial, onClose }: { pet: strin
             </div>
             <p className="lp-sheet-note">Mesmo preço para qualquer raça ou porte. Sem coparticipação.</p>
           </fieldset>
+          </div>
 
           <div className="lp-sheet-plans" role="radiogroup" aria-label="Plano">
             {PLANOS.map((pl, i) => (
@@ -62,7 +63,7 @@ export default function Contratacao({ pet, faixaInicial, onClose }: { pet: strin
                   <span className="lp-opt-name"><b>{pl.nome}</b>{pl.destaque && <em>Cobre cirurgias</em>}</span>
                   <span className="lp-opt-price"><small>R$</small>{brl(pl.precos[faixa])}<small>/mês</small></span>
                 </span>
-                <span className="lp-opt-resumo">{pl.itens.join(' · ')}</span>
+                <ul className="lp-opt-resumo">{pl.itens.map(it => <li key={it}>{it}</li>)}</ul>
                 <span className="lp-opt-radio" aria-hidden="true" />
               </button>
             ))}

@@ -16,7 +16,7 @@ Landing page de venda do **plano de saúde pet da Care** (cães e gatos), feita 
 ## O que tem na página
 
 1. **Topo:** "O melhor plano de saúde pet", campo "Como se chama seu pet?" e etiqueta "A partir de R$ 29,90/mês" (o preço fica só na etiqueta).
-   - Computador: igual ao Figma (texto à esquerda, foto à direita, duas patinhas turquesa), com faixa amarela em "de saúde pet".
+   - Computador: igual ao Figma (texto à esquerda, foto à direita, duas patinhas turquesa), com faixa amarela em "de saúde pet". O topo tem só o menu e o botão "Contratar" (sem "Área do cliente").
    - Celular: tudo centralizado e todo azul, com a mesma faixa amarela e foto quadrada.
    - A etiqueta fica presa no canto superior esquerdo da foto por um pino e um cordão curto, balança de leve e se endireita ao passar o mouse.
    - O botão amarelo do campo tem seta azul-marinho e vira "Ver planos" quando o nome é digitado.
@@ -34,7 +34,7 @@ Landing page de venda do **plano de saúde pet da Care** (cães e gatos), feita 
 ![Escolha do plano no computador](docs/escolha-do-plano.jpg)
 
 1. A pessoa digita o nome do pet: a seta vira **"Ver planos"**.
-2. Abre a tela cheia **"Escolha o plano de {pet}"** (não é modal: não fecha ao tocar fora, só pelo "Voltar"): idade e plano. O preço já vem ajustado pela idade.
+2. Abre a tela cheia **"Escolha o plano de {pet}"** (não é modal: não fecha ao tocar fora, só pelo "Voltar"): idade e plano. O preço já vem ajustado pela idade. No computador, os 5 planos aparecem em colunas lado a lado; no celular, um embaixo do outro.
 3. **Continuar** leva ao checkout (`#contratar/<plano>/<idade>`) com o nome do pet preenchido.
 4. Checkout em 4 passos: pet, plano, dados (o **CPF vem primeiro** e preenche nome, e-mail e celular com dados de exemplo) e pagamento.
 5. Uma tela para cada forma de pagamento, depois **"Compra confirmada"** e **"{pet} agora tem Care."** com o recibo "Plano pago".
@@ -56,7 +56,7 @@ Landing page de venda do **plano de saúde pet da Care** (cães e gatos), feita 
 - Trocar os **depoimentos provisórios** (todos "Bruno Rodrigues / Tutor da Amora") por reais, com autorização.
 - Definir **endereço** no cadastro e a lista final de **formas de pagamento**.
 - Ligar o checkout ao **Asaas** (hoje é só simulação).
-- Links de "Área do cliente" e do WhatsApp.
+- Link do WhatsApp ("Mais de 14 anos?") e, quando existir, a entrada da Área do cliente.
 
 ## Código
 
