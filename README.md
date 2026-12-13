@@ -15,9 +15,9 @@ Landing page de venda do **plano de saúde pet da Care** (cães e gatos), feita 
 
 ## O que tem na página
 
-1. **Topo:** "O melhor plano de saúde pet", campo "Como se chama seu pet?" e etiqueta "A partir de R$ 29,90/mês".
-   - Computador: igual ao Figma (texto à esquerda, foto à direita, duas patinhas turquesa).
-   - Celular: tudo centralizado, "de saúde pet" em turquesa com grifo amarelo, foto quadrada.
+1. **Topo:** "O melhor plano de saúde pet", campo "Como se chama seu pet?" e etiqueta "A partir de R$ 29,90/mês" (o preço fica só na etiqueta).
+   - Computador: igual ao Figma (texto à esquerda, foto à direita, duas patinhas turquesa), com faixa amarela em "de saúde pet" e a etiqueta no canto superior esquerdo da foto.
+   - Celular: tudo centralizado e todo azul, foto quadrada e etiqueta no canto inferior esquerdo.
 2. **Faixa corrida** com os diferenciais (sem coparticipação, mesmo preço para qualquer raça, telemedicina 24h…).
 3. **Números:** +300 clínicas, telemedicina 24h, 8 estados, 0% de coparticipação.
 4. **Planos:** Fast, Clássico, Plus (destaque), Premium e Max, com troca de cão/gato e de idade (0 a 5, 6 a 9, 10 a 14 anos).
@@ -27,10 +27,12 @@ Landing page de venda do **plano de saúde pet da Care** (cães e gatos), feita 
 
 ## Fluxo de contratação
 
-![Nome do pet, Ver planos e painel de planos](docs/fluxo-ver-planos.jpg)
+![Nome do pet, Ver planos e escolha do plano no celular](docs/fluxo-ver-planos.jpg)
+
+![Escolha do plano no computador](docs/escolha-do-plano.jpg)
 
 1. A pessoa digita o nome do pet: a seta vira **"Ver planos"**.
-2. Abre o painel **"Escolha o plano de {pet}"**: idade e plano. O preço já vem ajustado pela idade.
+2. Abre a tela cheia **"Escolha o plano de {pet}"** (não é modal: não fecha ao tocar fora, só pelo "Voltar"): idade e plano. O preço já vem ajustado pela idade.
 3. **Continuar** leva ao checkout (`#contratar/<plano>/<idade>`) com o nome do pet preenchido.
 4. Checkout em 4 passos: pet, plano, dados (o **CPF vem primeiro** e preenche nome, e-mail e celular com dados de exemplo) e pagamento.
 5. Uma tela para cada forma de pagamento, depois **"Compra confirmada"** e **"{pet} agora tem Care."** com o recibo "Plano pago".
@@ -61,7 +63,7 @@ A página faz parte do projeto `site` (Vite + React + TypeScript) e abre pela ro
 | Pasta | O que é |
 |---|---|
 | `codigo/lp/LP.tsx` | A página: topo, faixa, números, planos, comparativo, depoimentos, rodapé |
-| `codigo/lp/Contratacao.tsx` | Painel "Escolha o plano" |
+| `codigo/lp/Contratacao.tsx` | Tela cheia "Escolha o plano" |
 | `codigo/lp/lp.css` | Estilos da LP (celular primeiro; computador a partir de 900px) |
 | `codigo/checkout/` | Checkout, telas de pagamento (`Pagamento.tsx`) e máscaras |
 | `codigo/assets/` | Imagens e ícones exportados do Figma |

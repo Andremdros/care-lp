@@ -3,7 +3,7 @@ import { PLANOS, FAIXAS, brl } from '../site/data';
 
 const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-/** Painel de contratação aberto pelo campo do nome do pet: escolhe idade e plano,
+/** Tela cheia de contratação aberta pelo campo do nome do pet (não é modal: não fecha ao tocar fora): escolhe idade e plano,
  *  mostra o valor de cada plano para a idade escolhida e segue para o checkout (#contratar/<plano>/<faixa>). */
 export default function Contratacao({ pet, faixaInicial, onClose }: { pet: string; faixaInicial: number; onClose: () => void }) {
   const [faixa, setFaixa] = useState(faixaInicial);
@@ -17,7 +17,6 @@ export default function Contratacao({ pet, faixaInicial, onClose }: { pet: strin
     const opener = document.activeElement as HTMLElement | null;
     box.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
       if (e.key === 'Tab' && box.current) {
         const f = [...box.current.querySelectorAll<HTMLElement>('button, a[href]')];
         const first = f[0], last = f[f.length - 1];
@@ -30,16 +29,19 @@ export default function Contratacao({ pet, faixaInicial, onClose }: { pet: strin
   }, [onClose]);
 
   return (
-    <div className="lp-sheet-bg" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="lp-sheet-bg">
       <div className="lp-sheet" role="dialog" aria-modal="true" aria-labelledby="lp-sheet-t" ref={box}>
-        <header className="lp-sheet-head">
-          <div>
-            <p className="lp-sheet-kicker">Contratação</p>
-            <h2 id="lp-sheet-t">Escolha o plano {pet ? <>de <span>{pet}</span></> : 'do seu pet'}.</h2>
-          </div>
-          <button type="button" className="lp-sheet-x" aria-label="Fechar" onClick={onClose}>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+        <div className="lp-sheet-bar">
+          <button type="button" className="lp-sheet-back" onClick={onClose}>
+            <svg viewBox="0 0 18 18" width="18" height="18" fill="none" aria-hidden="true"><path d="M14.625 9H3.375M7.875 13.5L3.375 9L7.875 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            Voltar
           </button>
+          <img src="/assets/lp/logo.webp" alt="Care" width={88} height={30} className="lp-sheet-logo" />
+          <span className="lp-sheet-step" aria-hidden="true" />
+        </div>
+        <header className="lp-sheet-head">
+          <p className="lp-sheet-kicker">Contratação</p>
+          <h2 id="lp-sheet-t">Escolha o plano {pet ? <>de <span>{pet}</span></> : 'do seu pet'}.</h2>
         </header>
 
         <div className="lp-sheet-body">
@@ -68,10 +70,12 @@ export default function Contratacao({ pet, faixaInicial, onClose }: { pet: strin
         </div>
 
         <footer className="lp-sheet-foot">
+          <div className="lp-sheet-foot-in">
           <span className="lp-sheet-total"><small>{p.nome} · {FAIXAS[faixa]}</small><b>R$ {brl(p.precos[faixa])}<i>/mês</i></b></span>
           <a className="lp-sheet-go" href={`#contratar/${slug(p.nome)}/${faixa}`}>Continuar
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </a>
+          </div>
         </footer>
       </div>
     </div>

@@ -94,9 +94,7 @@ function Hero({ onOpen }: { onOpen: (pet: string) => void }) {
       <div className="lp-hero-copy">
         <p className="lp-eyebrow">Plano de saúde pet para cães e gatos</p>
         <h1 className="lp-h1">O melhor plano <em>de saúde pet</em></h1>
-        {/* celular: 2 linhas, preço na etiqueta · desktop: igual ao Figma */}
-        <p className="lp-hero-sub lp-so-cel"><b>Sem coparticipação</b> e com o mesmo preço<br />para qualquer raça ou porte.</p>
-        <p className="lp-hero-sub lp-so-desk"><b>Sem coparticipação</b> e com o mesmo preço para qualquer raça ou porte.<br />A partir de <b>R$ {PRECO_MIN}/mês</b>.</p>
+        <p className="lp-hero-sub"><b>Sem coparticipação</b> e com o mesmo preço<br />para qualquer raça ou porte.</p>
         <NameField onOpen={onOpen} />
       </div>
       <div className="lp-hero-art">
