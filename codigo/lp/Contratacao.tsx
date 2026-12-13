@@ -58,14 +58,21 @@ export default function Contratacao({ pet, faixaInicial, onClose }: { pet: strin
 
           <div className="lp-sheet-plans" role="radiogroup" aria-label="Plano">
             {PLANOS.map((pl, i) => (
-              <button type="button" role="radio" aria-checked={plano === i} key={pl.nome} className={`lp-opt ${pl.destaque ? 'is-destaque' : ''}`} onClick={() => setPlano(i)}>
-                <span className="lp-opt-top">
-                  <span className="lp-opt-name"><b>{pl.nome}</b>{pl.destaque && <em>Cobre cirurgias</em>}</span>
-                  <span className="lp-opt-price"><small>R$</small>{brl(pl.precos[faixa])}<small>/mês</small></span>
-                </span>
-                <ul className="lp-opt-resumo">{pl.itens.map(it => <li key={it}>{it}</li>)}</ul>
-                <span className="lp-opt-radio" aria-hidden="true" />
-              </button>
+              <div key={pl.nome} className={`lp-opt ${pl.destaque ? 'is-destaque' : ''} ${plano === i ? 'is-on' : ''}`}>
+                <button type="button" role="radio" aria-checked={plano === i} className="lp-opt-sel" onClick={() => setPlano(i)}>
+                  <span className="lp-opt-top">
+                    <span className="lp-opt-name"><b>{pl.nome}</b>{pl.destaque && <em>Cobre cirurgias</em>}</span>
+                    <span className="lp-opt-price"><small>R$</small>{brl(pl.precos[faixa])}<small>/mês</small></span>
+                  </span>
+                  <ul className="lp-opt-resumo">{pl.itens.map(it => <li key={it}>{it}</li>)}</ul>
+                  <span className="lp-opt-radio" aria-hidden="true" />
+                </button>
+                {/* atalho para seguir direto com este plano, logo abaixo do texto */}
+                <a className="lp-opt-go" href={`#contratar/${slug(pl.nome)}/${faixa}`} onClick={() => setPlano(i)} aria-label={`Continuar com o plano ${pl.nome}`}>
+                  Continuar
+                  <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </a>
+              </div>
             ))}
           </div>
         </div>

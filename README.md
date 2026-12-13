@@ -34,7 +34,7 @@ Landing page de venda do **plano de saúde pet da Care** (cães e gatos), feita 
 ![Escolha do plano no computador](docs/escolha-do-plano.jpg)
 
 1. A pessoa digita o nome do pet: a seta vira **"Ver planos"**.
-2. Abre a tela cheia **"Escolha o plano de {pet}"** (não é modal: não fecha ao tocar fora, só pelo "Voltar"): idade e plano. O preço já vem ajustado pela idade. No computador, os 5 planos aparecem em colunas lado a lado; no celular, um embaixo do outro.
+2. Abre a tela cheia **"Escolha o plano de {pet}"** (não é modal: não fecha ao tocar fora, só pelo "Voltar"): idade e plano. O preço já vem ajustado pela idade. No computador, os 5 planos aparecem em colunas lado a lado, cada um com seu botão "Continuar" abaixo da lista; no celular, um embaixo do outro, e o "Continuar" fica só na barra de baixo.
 3. **Continuar** leva ao checkout (`#contratar/<plano>/<idade>`) com o nome do pet preenchido.
 4. Checkout em 4 passos: pet, plano, dados (o **CPF vem primeiro** e preenche nome, e-mail e celular com dados de exemplo) e pagamento.
 5. Uma tela para cada forma de pagamento, depois **"Compra confirmada"** e **"{pet} agora tem Care."** com o recibo "Plano pago".
