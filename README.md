@@ -1,0 +1,75 @@
+# Care Saúde Animal · Landing page
+
+Landing page de venda do **plano de saúde pet da Care** (cães e gatos), feita a partir do modelo B aprovado no Figma, com versão para celular e fluxo de contratação até o pagamento.
+
+- **Ver a página no ar:** https://andremdros.github.io/care-lp/
+- **Arquivo único:** `index.html` abre sozinho, sem servidor (imagens e código embutidos).
+
+| Celular (390px) | Computador (1440px) |
+|---|---|
+| ![Topo no celular](docs/topo-celular-390.jpg) | ![Topo no computador](docs/topo-computador-1440.jpg) |
+
+> **Protótipo.** Nada é enviado nem cobrado. Nomes, CPF, e-mail, QR code do Pix, boleto e depoimentos são de exemplo (tutora fictícia: Ana Souza; pet: Paçoca).
+
+---
+
+## O que tem na página
+
+1. **Topo:** "O melhor plano de saúde pet", campo "Como se chama seu pet?" e etiqueta "A partir de R$ 29,90/mês".
+   - Computador: igual ao Figma (texto à esquerda, foto à direita, duas patinhas turquesa).
+   - Celular: tudo centralizado, "de saúde pet" em turquesa com grifo amarelo, foto quadrada.
+2. **Faixa corrida** com os diferenciais (sem coparticipação, mesmo preço para qualquer raça, telemedicina 24h…).
+3. **Números:** +300 clínicas, telemedicina 24h, 8 estados, 0% de coparticipação.
+4. **Planos:** Fast, Clássico, Plus (destaque), Premium e Max, com troca de cão/gato e de idade (0 a 5, 6 a 9, 10 a 14 anos).
+5. **Comparativo de coberturas** com busca ("castração", "raio X"…) e carências.
+6. **Depoimentos** (textos provisórios do Figma) com rastro de patinhas amarelas animado.
+7. **Rodapé.**
+
+## Fluxo de contratação
+
+![Nome do pet, Ver planos e painel de planos](docs/fluxo-ver-planos.jpg)
+
+1. A pessoa digita o nome do pet: a seta vira **"Ver planos"**.
+2. Abre o painel **"Escolha o plano de {pet}"**: idade e plano. O preço já vem ajustado pela idade.
+3. **Continuar** leva ao checkout (`#contratar/<plano>/<idade>`) com o nome do pet preenchido.
+4. Checkout em 4 passos: pet, plano, dados (o **CPF vem primeiro** e preenche nome, e-mail e celular com dados de exemplo) e pagamento.
+5. Uma tela para cada forma de pagamento, depois **"Compra confirmada"** e **"{pet} agora tem Care."** com o recibo "Plano pago".
+
+![Cartão, Pix, boleto, compra confirmada e plano pago](docs/checkout-pagamento.jpg)
+
+## Decisões e diferenças para o Figma
+
+- **Sem a seção "Tem Care perto de você"** (pedido do cliente).
+- **Celular feito do zero**: o Figma só tem o computador.
+- **Etiqueta de preço** no topo (escolhida entre 5 opções de selo).
+- **Painel de planos, checkout e telas de pagamento** não estão no Figma.
+- **CEP removido** do cadastro. Atenção: a regra de negócio pede endereço completo do tutor.
+- **Pix incluído** a pedido, embora a regra de negócio cite só cartão e boleto (gateway Asaas).
+- **Preços** vêm da tabela de planos do site (`site/src/site/data.ts`).
+
+## Pendências
+
+- Trocar os **depoimentos provisórios** (todos "Bruno Rodrigues / Tutor da Amora") por reais, com autorização.
+- Definir **endereço** no cadastro e a lista final de **formas de pagamento**.
+- Ligar o checkout ao **Asaas** (hoje é só simulação).
+- Links de "Área do cliente" e do WhatsApp.
+
+## Código
+
+A página faz parte do projeto `site` (Vite + React + TypeScript) e abre pela rota `#lp`. A pasta `codigo/` guarda só as partes da LP e do checkout, para consulta:
+
+| Pasta | O que é |
+|---|---|
+| `codigo/lp/LP.tsx` | A página: topo, faixa, números, planos, comparativo, depoimentos, rodapé |
+| `codigo/lp/Contratacao.tsx` | Painel "Escolha o plano" |
+| `codigo/lp/lp.css` | Estilos da LP (celular primeiro; computador a partir de 900px) |
+| `codigo/checkout/` | Checkout, telas de pagamento (`Pagamento.tsx`) e máscaras |
+| `codigo/assets/` | Imagens e ícones exportados do Figma |
+
+Para gerar o `index.html` de novo, dentro de `site/`:
+
+```bash
+python3 scripts/export-html.py --hash lp --out ../care-lp.html
+```
+
+O arquivo gerado abre direto na LP, inclusive em prévias que não deixam mudar o endereço. Os caminhos de imagem precisam ser escritos por inteiro (`/assets/lp/...`) para entrarem no arquivo único.
