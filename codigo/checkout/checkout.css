@@ -317,3 +317,57 @@ body.ck-body { background: #F4F5F7; color: var(--ink); }
 .ck-card-ass b { min-width: 46px; padding: 4px 8px; border-radius: 4px; background: #fff; font-size: 17px; letter-spacing: .14em; text-align: center; box-shadow: 0 0 0 2px var(--amber, #FFBE00); }
 .ck-card-verso-brand { position: absolute; right: 22px; bottom: 18px; font-weight: 800; font-style: italic; font-size: 16px; opacity: .9; }
 @media (prefers-reduced-motion: reduce) { .ck-card-gira { transition: none; } }
+
+/* 14/12 · compra no computador: mais larga e com ícones, botões e textos maiores */
+@media (min-width: 900px) {
+  .ck-top { padding: 18px 48px; }
+  .ck-voltar { height: 48px; font-size: 17px; gap: 6px; padding: 0 14px 0 8px; }
+  .ck-voltar svg { width: 22px; height: 22px; }
+  .ck-top-logo svg, .ck-top-logo img { height: 34px; width: auto; }
+  .ck-secure { font-size: 15px; } .ck-secure svg { width: 18px; height: 18px; }
+  .ck-wrap { max-width: 920px; padding-top: 56px; }
+  .ck-progress { gap: 10px; } .ck-progress i { height: 6px; }
+  .ck-step { margin-top: 16px; font-size: 16px; }
+  .ck-h1 { font-size: 54px; margin: 12px 0 12px; }
+  .ck-lead { font-size: 19px; margin-bottom: 28px; }
+  .ck-h1 + .ck-field, .ck-h1 + .ck-col { margin-top: 32px; }
+  .ck-field { gap: 8px; margin-bottom: 22px; }
+  .ck-label { font-size: 17px; }
+  .ck-field input { height: 62px; padding: 0 20px; border-radius: 16px; font-size: 18px; }
+  .ck-hint, .ck-error { font-size: 15px; }
+  .ck-group { margin: 14px 0 26px; gap: 12px; }
+  .ck-row2 { gap: 16px; } .ck-col { gap: 14px; }
+  .ck-opt { padding: 22px 64px 22px 22px; border-radius: 20px; gap: 4px; }
+  .ck-opt b { font-size: 19px; } .ck-opt small { font-size: 16px; }
+  .ck-radio { right: 22px; width: 30px; height: 30px; }
+  .ck-radio svg { width: 18px; height: 18px; }
+  .ck-plan .ck-radio { top: 26px; }
+  /* formas de pagamento */
+  .ck-pags { gap: 16px; }
+  .ck-pag { aspect-ratio: auto; min-height: 236px; padding: 24px; gap: 16px; }
+  .ck-pag-ic { width: 76px; height: 76px; border-radius: 20px; }
+  .ck-pag-ic svg { width: 40px; height: 40px; }
+  .ck-pag .ck-radio { top: 24px; right: 24px; }
+  .ck-pag-txt { gap: 6px; }
+  .ck-pag-txt b { font-size: 21px; } .ck-pag-txt small { font-size: 16px; line-height: 1.4; }
+  .ck-pags + .ck-group { margin-top: 32px; }
+  .ck-days { gap: 14px; }
+  .ck-days button { height: 66px; border-radius: 16px; font-size: 22px; }
+  .ck-check { gap: 16px; padding: 20px 22px; border-radius: 18px; font-size: 18px; }
+  .ck-check input { width: 26px; height: 26px; }
+  .ck-fine { font-size: 15.5px; margin-top: 18px; }
+  /* barra de ação */
+  .ck-actions { margin-top: 36px; gap: 18px; }
+  .ck-actions-price small { font-size: 15px; } .ck-actions-price b { font-size: 28px; }
+  .ck-next { height: 64px; padding: 0 32px; border-radius: 18px; font-size: 19px; gap: 10px; }
+  .ck-next svg { width: 22px; height: 22px; }
+  /* cartão, Pix e boleto */
+  .ck-card-3d { max-width: 440px; }
+  .ck-card-num { font-size: 27px; }
+  .ck-card-foot { font-size: 14.5px; }
+  .ck-pix-qr { width: 260px; }
+  .ck-pix-txt { font-size: 17px; }
+}
+/* 14/12 · ícones das formas de pagamento sempre em azul (inclusive o Pix); escolhido ganha fundo azul-claro */
+.ck-pag.on .ck-pag-ic { background: #DCE5FB; color: var(--ink); }
+@media (min-width: 900px) { .ck-pags + .ck-check { margin-top: 28px; } }

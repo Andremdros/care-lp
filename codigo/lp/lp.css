@@ -543,3 +543,42 @@
 @keyframes lp-po-pop-l { 0% { transform: scale(.98); } 55% { transform: scale(1.05); } 100% { transform: scale(1.025); } }
 .lp-po-col .lp-po.on.lp-po-pop { animation-name: lp-po-pop-l; }
 @media (prefers-reduced-motion: reduce) { .lp-po, .lp-po.on { transform: none; animation: none !important; } }
+
+/* 14/12 · "Conte sobre o pet" no computador: preenchimento na horizontal
+   título em cima; à esquerda nome e idade (3 faixas lado a lado); à direita Cão/Gato em cartões altos */
+@media (min-width: 900px) {
+  .lp-sheet-body > .lp-sheet-pet { max-width: 1080px; }
+  .lp-sheet-pet { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head head" "nome especie" "idade especie"; column-gap: 40px; row-gap: 28px; align-items: start; padding-top: 28px; }
+  .lp-sheet-pet .lp-sheet-head { grid-area: head; }
+  .lp-sheet-pet .lp-sheet-campo { grid-area: nome; }
+  .lp-po-especie { grid-area: especie; align-self: stretch; display: flex; flex-direction: column; }
+  .lp-po-especie .lp-po-2 { flex: 1; gap: 14px; }
+  .lp-po-especie .lp-pet { min-height: 100%; padding: 22px 56px 22px 22px; }
+  .lp-po-especie .lp-pet-ilu, .lp-po-especie .lp-pet-ilu img { width: 104px; height: 104px; }
+  .lp-po-especie .lp-pet b { font-size: 20px; }
+  .lp-po-especie .lp-pet .lp-po-radio { top: 20px; right: 20px; }
+  .lp-po-idade { grid-area: idade; }
+  .lp-po-idade .lp-po-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .lp-po-idade .lp-po { min-height: 64px; padding-right: 44px; }
+  .lp-po-idade .lp-po .lp-po-radio { right: 14px; }
+  .lp-po-idade .lp-po-col .lp-po.on { transform: scale(1.04); }
+  .lp-sheet-pet .lp-sheet-campo input { height: 56px; }
+  .lp-sheet-foot-in:has(.lp-sheet-go-full) { max-width: 1080px; display: flex; justify-content: flex-end; }
+  .lp-sheet-go-full { width: auto; min-width: 280px; }
+}
+/* 14/12 · "Conte sobre o pet" no computador: bloco centralizado na tela e botão centralizado */
+@media (min-width: 900px) {
+  .lp-sheet-body:has(> .lp-sheet-pet) { display: flex; flex-direction: column; justify-content: center; }
+  .lp-sheet-pet { padding-top: 0; }
+  .lp-sheet-foot-in:has(.lp-sheet-go-full) { justify-content: center; }
+  .lp-sheet-go-full { min-width: 360px; }
+}
+
+/* 14/12 · Cão/Gato voltam a ser cartões simples (sem desenho). No computador: nome e espécie lado a lado, idades embaixo */
+@media (min-width: 900px) {
+  .lp-sheet-pet { grid-template-areas: "head head" "nome especie" "idade idade"; }
+  .lp-po-especie { align-self: start; display: block; }
+  .lp-po-especie .lp-po-2 { flex: none; }
+  .lp-po-especie .lp-po, .lp-po-idade .lp-po { min-height: 56px; }
+}
+@media (min-width: 900px) { .lp-po-idade .lp-po-col .lp-po.on { transform: scale(1.02); } }

@@ -37,7 +37,8 @@ function planoDoEndereco() {
 
 const IcCartao = () => <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.8" /><path d="M2.5 9.5h19" stroke="currentColor" strokeWidth="2.2" /><path d="M6 15h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>;
 const IcBoleto = () => <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M3.5 5v14M6.5 5v14M9 5v14M12.5 5v14M15 5v14M18.5 5v14M20.5 5v14" stroke="currentColor" strokeWidth="1.6" /><path d="M6.5 5v14M12.5 5v14M18.5 5v14" stroke="currentColor" strokeWidth="2.6" /></svg>;
-const IcPix = () => <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M12 2.8 6.9 7.9c.9 0 1.8.4 2.4 1l2.7 2.7 2.7-2.7c.6-.6 1.5-1 2.4-1L12 2.8ZM12 21.2l-5.1-5.1c.9 0 1.8-.4 2.4-1l2.7-2.7 2.7 2.7c.6.6 1.5 1 2.4 1L12 21.2ZM4.6 10.2 2.8 12l1.8 1.8h2.3c.5 0 1-.2 1.4-.6L10.6 12l-2.3-1.2c-.4-.4-.9-.6-1.4-.6H4.6ZM19.4 10.2 21.2 12l-1.8 1.8h-2.3c-.5 0-1-.2-1.4-.6L13.4 12l2.3-1.2c.4-.4.9-.6 1.4-.6h2.3Z" fill="currentColor" /></svg>;
+/** Símbolo do Pix (marca do Banco Central), desenhado em azul. */
+const IcPix = () => <svg viewBox="0 0 512 512" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M242.4 292.5c5.4-5.4 14.7-5.4 20.1 0l77 77c14.2 14.2 33.1 22 53.1 22h15.1l-97.1 97.1c-30.3 29.5-79.5 29.5-109.8 0l-97.5-97.4h9.3c20 0 38.9-7.8 53.1-22l76.7-76.7zm20.1-73.6c-6.4 5.5-14.6 5.6-20.1 0l-76.7-76.7c-14.2-15.1-33.1-22-53.1-22h-9.3l97.4-97.44c30.4-30.346 79.6-30.346 109.9 0l97.2 97.14h-15.2c-20 0-38.9 7.8-53.1 22l-77 77zm-149.9-76.2c13.8 0 26.5 5.6 37.1 15.4l76.7 76.7c7.2 6.3 16.6 10.8 26.1 10.8 9.4 0 18.8-4.5 26-10.8l77-77c9.8-9.7 23.3-15.3 37.1-15.3h37.7l58.3 58.3c30.3 30.3 30.3 79.5 0 109.8l-58.3 58.3h-37.7c-13.8 0-27.3-5.6-37.1-15.4l-77-77c-13.9-13.9-38.2-13.9-52.1.1l-76.7 76.6c-10.6 9.8-23.3 15.4-37.1 15.4H80.78l-58.02-58c-30.346-30.3-30.346-79.5 0-109.8l58.02-58.1h31.82z"/></svg>;
 const Check = () => <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const Lock = () => <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></g></svg>;
 
@@ -125,7 +126,7 @@ export default function Checkout() {
   };
   const setC = (k: keyof Cartao, mask?: (v: string) => string) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setCartao(c => ({ ...c, [k]: mask ? mask(e.target.value) : e.target.value }));
-  const proxCobranca = useMemo(() => { const d = new Date(); d.setMonth(d.getMonth() + 1, dia); return d.toLocaleDateString('pt-BR'); }, [dia]);
+  const proxCobranca = useMemo(() => { const d = new Date(); if (pag === 'cartao') d.setMonth(d.getMonth() + 1); else d.setMonth(d.getMonth() + 1, dia); return d.toLocaleDateString('pt-BR'); }, [dia, pag]);
   const rotuloPagar = pag === 'cartao' ? <>Pagar<span className="ck-desk"> R$ {brl(preco)}</span></> : pag === 'pix' ? 'Já paguei' : 'Já paguei o boleto';
   const [busca, setBusca] = useState<'' | 'buscando' | 'ok'>('');
   const buscaT = useRef(0);
@@ -239,12 +240,14 @@ export default function Checkout() {
                         <Option on={pag === 'boleto'} onClick={() => setPag('boleto')} className="ck-pag"><span className="ck-pag-ic"><IcBoleto /></span><span className="ck-pag-txt"><b>Boleto</b><small>Também fica no App Care</small></span></Option>
                         <Option on={pag === 'pix'} onClick={() => setPag('pix')} className="ck-pag"><span className="ck-pag-ic"><IcPix /></span><span className="ck-pag-txt"><b>Pix recorrente</b><small>Autorize uma vez e a mensalidade sai sozinha</small></span></Option>
                       </div>
+                      {pag !== 'cartao' && (
                       <fieldset className="ck-group">
                         <legend className="ck-label">Dia do vencimento</legend>
                         <div className="ck-days" role="radiogroup">
                           {[5, 10, 15, 20].map(d => <button type="button" role="radio" aria-checked={dia === d} key={d} className={dia === d ? 'on' : ''} onClick={() => setDia(d)}>{d}</button>)}
                         </div>
                       </fieldset>
+                      )}
                       <label className={`ck-check${err('aceite') ? ' err' : ''}`}>
                         <input type="checkbox" checked={aceite} onChange={e => setAceite(e.target.checked)} aria-label="Li e aceito o regulamento do plano, incluindo as carências" />
                         <span>Li e aceito o <a href="#" onClick={e => e.preventDefault()}>regulamento do plano</a>, incluindo as carências.</span>
