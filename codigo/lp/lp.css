@@ -529,3 +529,17 @@
 .lp-pet:not(.on):hover .lp-pet-ilu { opacity: 1; }
 .lp-pet-ilu img { filter: none; }
 .lp-pet.on .lp-pet-ilu img { filter: drop-shadow(0 4px 0 rgba(15, 27, 105, .12)); }
+
+/* 14/12 · ao tocar: o cartão cresce (efeito de "hover") e assenta um pouco maior quando escolhido */
+.lp-po { transition: transform .28s cubic-bezier(.3, 1.5, .5, 1), box-shadow .25s, background-color .25s; will-change: transform; }
+.lp-po:active { transform: scale(.97); transition-duration: .1s; }
+.lp-po.on { transform: scale(1.04); z-index: 1; box-shadow: inset 0 0 0 2px var(--navy), 0 14px 28px -14px rgba(15, 27, 105, .45); }
+.lp-pet-cao.on { box-shadow: inset 0 0 0 2px var(--teal), 0 14px 28px -12px rgba(45, 179, 188, .7); }
+.lp-pet-gato.on { box-shadow: inset 0 0 0 2px var(--amber), 0 14px 28px -12px rgba(230, 160, 0, .6); }
+.lp-po.on.lp-po-pop { animation: lp-po-pop .42s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes lp-po-pop { 0% { transform: scale(.97); } 55% { transform: scale(1.08); } 100% { transform: scale(1.04); } }
+@media (hover: hover) { .lp-po:not(.on):hover { transform: scale(1.02); box-shadow: inset 0 0 0 1.5px #C9D0DC, 0 10px 22px -16px rgba(15, 27, 105, .4); } }
+.lp-po-col .lp-po.on { transform: scale(1.025); }
+@keyframes lp-po-pop-l { 0% { transform: scale(.98); } 55% { transform: scale(1.05); } 100% { transform: scale(1.025); } }
+.lp-po-col .lp-po.on.lp-po-pop { animation-name: lp-po-pop-l; }
+@media (prefers-reduced-motion: reduce) { .lp-po, .lp-po.on { transform: none; animation: none !important; } }

@@ -5,7 +5,7 @@ import { savePetName } from '../checkout/masks';
 /** Opção em cartão com o círculo à direita, igual ao passo 1 da compra. */
 function Opcao({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button type="button" role="radio" aria-checked={on} className={`lp-po${on ? ' on' : ''}`} onClick={onClick}>
+    <button type="button" role="radio" aria-checked={on} className={`lp-po${on ? ' on' : ''}`} onClick={e => { const b = e.currentTarget; b.classList.remove('lp-po-pop'); void b.offsetWidth; b.classList.add('lp-po-pop'); onClick(); }}>
       <b>{children}</b>
       <span className="lp-po-radio" aria-hidden="true">{on && <svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>}</span>
     </button>
@@ -15,7 +15,7 @@ function Opcao({ on, onClick, children }: { on: boolean; onClick: () => void; ch
 /** Cão ou gato: ao escolher, o cartão ganha a cor do pet e a ilustração aparece acima do nome. */
 function OpcaoPet({ tipo, on, onClick }: { tipo: 'cao' | 'gato'; on: boolean; onClick: () => void }) {
   return (
-    <button type="button" role="radio" aria-checked={on} className={`lp-po lp-pet lp-pet-${tipo}${on ? ' on' : ''}`} onClick={onClick}>
+    <button type="button" role="radio" aria-checked={on} className={`lp-po lp-pet lp-pet-${tipo}${on ? ' on' : ''}`} onClick={e => { const b = e.currentTarget; b.classList.remove('lp-po-pop'); void b.offsetWidth; b.classList.add('lp-po-pop'); onClick(); }}>
       <span className="lp-pet-ilu">{tipo === 'cao' ? <img src="/assets/lp/sel-cao.webp" alt="" width={72} height={72} /> : <img src="/assets/lp/sel-gato.webp" alt="" width={72} height={72} />}</span>
       <b>{tipo === 'cao' ? 'Cão' : 'Gato'}</b>
       <span className="lp-po-radio" aria-hidden="true">{on && <svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>}</span>
