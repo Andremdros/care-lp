@@ -147,7 +147,42 @@ export default function Checkout() {
     setTutor(t => ({ ...t, [k]: mask ? mask(e.target.value) : e.target.value }));
 
   return (
-    <div className="ck">
+    <div className={`ck${done ? '' : ' ck-split'}`}>
+      {/* 14/12 · computador (proposta C aprovada): plano à esquerda, formulário à direita */}
+      {!done && (
+        <aside className="ck-lado" aria-label="Resumo do plano">
+          <a href="#lp" className="ck-lado-logo" aria-label="Care, ir para a página inicial"><Lockup variant="white" height={28} /></a>
+          <button type="button" className="ck-lado-voltar" onClick={voltar} disabled={processando}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            Voltar
+          </button>
+          <div className="ck-lado-meio">
+            <div className="ck-lado-prog" aria-hidden="true">{PASSOS.map((s, i) => <i key={s} className={i <= passo ? 'on' : ''} />)}</div>
+            <p className="ck-lado-kick">Passo {passo + 1} de 4 · {PASSOS[passo]}</p>
+            <h2 className="ck-lado-h">Falta pouco para {nomePet.length >= 2 ? <em>{nomePet}</em> : 'seu pet'} ficar protegido.</h2>
+            {/* 14/12 · proposta 25 aprovada (só computador): carteirinha clara com o pet saindo pela borda de cima; preenche conforme a pessoa responde */}
+            <div className={`ck-cart2${especie ? ' tem-pet' : ''}`}>
+              {especie
+                ? <img key={especie} className="ck-cart2-pet" src={especie === 'cao' ? '/assets/lp/cart-cao.webp' : '/assets/lp/cart-gato.webp'} alt="" />
+                : <span className="ck-cart2-vaga" aria-hidden="true">Cão ou gato?</span>}
+              <div className="ck-cart2-top">
+                <Lockup variant="ink" height={24} />
+                {passo >= 1 && <span className="ck-cart2-selo" key={plano}>{p.nome}</span>}
+              </div>
+              <div className="ck-cart2-dados">
+                <p className={`ck-cart2-nome${nomePet.length >= 2 ? '' : ' vz'}`}>{nomePet.length >= 2 ? nomePet : 'Nome do pet'}</p>
+                <p className={`ck-cart2-sub${especie || faixa !== null ? '' : ' vz'}`}>{[especie ? (especie === 'cao' ? 'Cão' : 'Gato') : null, faixa !== null ? FAIXAS[faixa] : null].filter(Boolean).join(' · ') || 'Espécie e idade'}</p>
+                <div className="ck-cart2-campo">
+                  <small>Mensalidade</small>
+                  {passo >= 1 ? <b className="ck-num" key={`${plano}-${faixa}`}>R$ {brl(preco)}<i>/mês</i></b> : <b className="vz">Escolha o plano</b>}
+                </div>
+              </div>
+              <p className="ck-cart2-rod">{tutor.nome.trim().length >= 3 ? <>Responsável: <b>{tutor.nome.trim()}</b></> : 'Carteira ativa após o pagamento'}</p>
+            </div>
+          </div>
+          <p className="ck-lado-rod"><Lock /> Pagamento processado com segurança pela Asaas.</p>
+        </aside>
+      )}
       <header className="ck-top">
         <button type="button" className="ck-voltar" onClick={voltar} disabled={processando}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>

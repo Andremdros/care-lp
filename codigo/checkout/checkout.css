@@ -371,3 +371,144 @@ body.ck-body { background: #F4F5F7; color: var(--ink); }
 /* 14/12 · ícones das formas de pagamento sempre em azul (inclusive o Pix); escolhido ganha fundo azul-claro */
 .ck-pag.on .ck-pag-ic { background: #DCE5FB; color: var(--ink); }
 @media (min-width: 900px) { .ck-pags + .ck-check { margin-top: 28px; } }
+
+/* ═══ 14/12 · proposta C aprovada (computador): tela dividida — plano à esquerda, formulário à direita ═══ */
+.ck-lado { display: none; }
+@media (min-width: 900px) {
+  .ck-split { display: grid; grid-template-columns: minmax(420px, 38%) minmax(0, 1fr); min-height: 100vh; }
+  .ck-split .ck-top { display: none; }
+  .ck-lado { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding: 32px 56px; color: #fff; overflow-y: auto;
+    background: radial-gradient(90% 60% at 20% 0%, #1F31A0 0%, #0F1B69 70%); }
+  .ck-lado-logo { align-self: flex-start; line-height: 0; }
+  .ck-lado-voltar { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin: 24px 0 0 -8px; height: 40px; padding: 0 12px 0 6px; border: 0; border-radius: 10px; background: none; color: rgba(255, 255, 255, .85); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; }
+  .ck-lado-voltar:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+  .ck-lado-voltar:disabled { opacity: .4; cursor: default; }
+  .ck-lado-voltar:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .ck-lado-meio { margin: auto 0; padding: 32px 0; display: grid; gap: 18px; }
+  .ck-lado-prog { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 240px; }
+  .ck-lado-prog i { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .18); transition: background .4s; }
+  .ck-lado-prog i.on { background: var(--teal); }
+  .ck-lado-kick { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #7FE0E6; }
+  .ck-lado-h { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.06; letter-spacing: -.03em; }
+  .ck-lado-h em { font-style: normal; color: var(--amber, #FFBE00); }
+  .ck-lado-preco { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 44px; letter-spacing: -.02em; line-height: 1; }
+  .ck-lado-preco i { font-style: normal; font-size: 16px; font-weight: 600; color: rgba(255, 255, 255, .7); }
+  .ck-lado-plano { margin: 6px 0 0; font-size: 15px; color: rgba(255, 255, 255, .75); }
+  .ck-lado-itens { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+  .ck-lado-itens li { display: flex; gap: 10px; align-items: flex-start; }
+  .ck-lado-itens li::before { content: ''; flex: none; width: 6px; height: 6px; margin-top: 8px; border-radius: 50%; background: var(--amber, #FFBE00); }
+  .ck-lado-selos { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ck-lado-selos span { padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, .1); font-size: 13px; font-weight: 600; }
+  .ck-lado-rod { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: rgba(255, 255, 255, .6); }
+
+  /* lado direito: formulário centralizado, tamanhos moderados (substitui a versão "grande") */
+  .ck-split .ck-wrap { width: 100%; max-width: 640px; margin: 0 auto; padding: 0 48px; align-self: center; }
+  .ck-split .ck-main { padding: 56px 0; }
+  .ck-split .ck-progress, .ck-split .ck-step { display: none; }
+  .ck-split .ck-h1 { font-size: 38px; margin: 0 0 8px; }
+  .ck-split .ck-lead { font-size: 16px; margin-bottom: 20px; }
+  .ck-split .ck-h1 + .ck-field, .ck-split .ck-h1 + .ck-col { margin-top: 22px; }
+  .ck-split .ck-field { gap: 6px; margin-bottom: 14px; }
+  .ck-split .ck-label { font-size: 14px; }
+  .ck-split .ck-field input { height: 52px; padding: 0 16px; border-radius: 14px; font-size: 16px; }
+  .ck-split .ck-hint, .ck-split .ck-error { font-size: 13px; }
+  .ck-split .ck-group { margin: 8px 0 18px; gap: 8px; }
+  .ck-split .ck-col { gap: 10px; } .ck-split .ck-row2 { gap: 12px; }
+  .ck-split .ck-opt { padding: 16px 52px 16px 16px; border-radius: 16px; gap: 2px; }
+  .ck-split .ck-opt b { font-size: 16px; } .ck-split .ck-opt small { font-size: 14px; }
+  .ck-split .ck-radio { right: 16px; width: 24px; height: 24px; } .ck-split .ck-radio svg { width: 16px; height: 16px; }
+  /* formas de pagamento: três botões compactos com ícone em cima */
+  .ck-split .ck-pags { gap: 10px; }
+  .ck-split .ck-pag { min-height: 0; aspect-ratio: auto; padding: 14px; gap: 10px; border-radius: 14px; justify-content: flex-start; }
+  .ck-split .ck-pag-ic { width: auto; height: auto; background: none !important; border-radius: 0; }
+  .ck-split .ck-pag-ic svg { width: 28px; height: 28px; }
+  .ck-split .ck-pag-txt small { display: none; }
+  .ck-split .ck-pag-txt b { font-size: 15px; }
+  .ck-split .ck-pag .ck-radio { top: 12px; right: 12px; width: 20px; height: 20px; } .ck-split .ck-pag .ck-radio svg { width: 12px; height: 12px; }
+  .ck-split .ck-pags + .ck-group { margin-top: 20px; }
+  .ck-split .ck-pags + .ck-check { margin-top: 18px; }
+  .ck-split .ck-days { gap: 8px; } .ck-split .ck-days button { height: 48px; border-radius: 12px; font-size: 16px; }
+  .ck-split .ck-check { gap: 12px; padding: 14px 16px; border-radius: 14px; font-size: 15px; }
+  .ck-split .ck-check input { width: 20px; height: 20px; }
+  .ck-split .ck-fine { font-size: 13px; margin-top: 14px; }
+  /* ação: preço já está no painel; botão ocupa a largura */
+  .ck-split .ck-actions { margin-top: 24px; }
+  .ck-split .ck-actions-price { display: none; }
+  .ck-split .ck-next { flex: 1; justify-content: center; height: 56px; padding: 0 24px; border-radius: 14px; font-size: 16px; }
+  .ck-split .ck-next svg { width: 18px; height: 18px; }
+  .ck-split .ck-card-3d { max-width: 380px; }
+  .ck-split .ck-card-num { font-size: 22px; } .ck-split .ck-card-foot { font-size: 12.5px; }
+  .ck-split .ck-pix-qr { width: 200px; } .ck-split .ck-pix-txt { font-size: 15px; }
+}
+/* 14/12 · painel da esquerda se preenche conforme a pessoa responde */
+@media (min-width: 900px) {
+  .ck-ficha { margin: 0; display: grid; gap: 0; border-radius: 16px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); overflow: hidden; }
+  .ck-ficha > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 16px; }
+  .ck-ficha > div + div { border-top: 1px solid rgba(255, 255, 255, .08); }
+  .ck-ficha dt { font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, .6); }
+  .ck-ficha dd { margin: 0; font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, .35); font-style: italic; transition: color .3s; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ck-ficha .ok dd { color: #fff; font-style: normal; animation: ck-ficha-in .35s var(--ease-out, ease-out); }
+  .ck-ficha .ok dt::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--teal); vertical-align: 1px; }
+  @keyframes ck-ficha-in { from { opacity: 0; transform: translateY(4px); } }
+  .ck-lado-valor { display: grid; gap: 14px; animation: ck-ficha-in .4s var(--ease-out, ease-out); }
+  .ck-lado-espera { margin: 0; padding: 14px 16px; border-radius: 14px; border: 1.5px dashed rgba(255, 255, 255, .22); font-size: 14px; color: rgba(255, 255, 255, .6); }
+  .ck-lado-meio { gap: 16px; }
+  .ck-lado-preco { font-size: 40px; }
+  .ck-lado-plano { display: none; }
+}
+@media (min-width: 900px) and (max-height: 820px) { .ck-lado-itens { display: none; } }
+/* 14/12 · proposta A aprovada: carteirinha no painel da esquerda */
+@media (min-width: 900px) {
+  .ck-cart { position: relative; overflow: hidden; display: grid; gap: 16px; padding: 20px; border-radius: 22px; background: #fff; color: var(--ink); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .55); max-width: 440px; }
+  .ck-cart::after { content: ''; position: absolute; right: -50px; top: -50px; width: 170px; height: 170px; border-radius: 50%; background: #DDF4F5; }
+  .ck-cart > * { position: relative; z-index: 1; }
+  .ck-cart-top { display: flex; justify-content: space-between; align-items: center; line-height: 0; }
+  .ck-cart-top span { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); line-height: 1; }
+  .ck-cart-quem { display: flex; gap: 14px; align-items: center; min-width: 0; }
+  .ck-cart-quem > div { min-width: 0; }
+  .ck-cart-av { flex: none; width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; font-family: var(--f-display); font-weight: 700; font-size: 28px; background: #EEF2FA; color: rgba(15, 27, 105, .3); border: 2px dashed rgba(15, 27, 105, .18); }
+  .ck-cart-av.ok { background: var(--teal); color: #fff; border: 0; animation: ck-cart-pop .4s cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes ck-cart-pop { from { transform: scale(.7); opacity: 0; } }
+  .ck-cart-nome { margin: 0; font-family: var(--f-display); font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ck-cart-nome.vz { color: rgba(15, 27, 105, .28); }
+  .ck-cart-sub { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ck-cart-campos { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .ck-cart-campos dt { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .ck-cart-campos dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; color: rgba(15, 27, 105, .28); }
+  .ck-cart-campos dd.ok { color: var(--ink); font-weight: 700; animation: ck-ficha-in .35s var(--ease-out, ease-out); }
+  .ck-cart-plano { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--ink); color: #fff; animation: ck-ficha-in .4s var(--ease-out, ease-out); }
+  .ck-cart-plano b { font-size: 16px; }
+  .ck-cart-plano span { font-family: var(--f-display); font-weight: 700; font-size: 24px; letter-spacing: -.02em; }
+  .ck-cart-plano span i { font-style: normal; font-size: 12px; font-weight: 600; opacity: .7; }
+  .ck-cart-plano.vz { justify-content: center; background: #EEF2FA; color: rgba(15, 27, 105, .45); font-weight: 600; font-size: 14px; animation: none; }
+}
+/* 14/12 · proposta 25 aprovada (só computador): carteirinha clara, pet saindo pela borda de cima */
+@media (min-width: 900px) {
+  .ck-cart2 { position: relative; isolation: isolate; margin-top: 64px; max-width: 460px; min-height: 236px; padding: 22px 22px 18px; border-radius: 24px; color: var(--ink);
+    background: linear-gradient(135deg, #FFFFFF 0%, #EEF9FA 55%, #DDF3F5 100%); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .55); display: flex; flex-direction: column; }
+  .ck-cart2-pet { position: absolute; z-index: 0; right: 6px; bottom: 50px; width: 52%; max-height: calc(100% + 60px); object-fit: contain; object-position: bottom right; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    animation: ck-cart2-in .55s cubic-bezier(.2, .9, .3, 1.15); transform-origin: bottom center; }
+  @keyframes ck-cart2-in { from { opacity: 0; transform: translateY(24px) scale(.92); } }
+  .ck-cart2-vaga { position: absolute; z-index: 0; right: 22px; top: 50%; transform: translateY(-60%); width: 132px; height: 132px; border-radius: 50%; border: 2px dashed rgba(15, 27, 105, .16); background: rgba(45, 179, 188, .08);
+    display: grid; place-items: center; font-size: 13px; font-weight: 600; color: rgba(15, 27, 105, .4); }
+  .ck-cart2-top, .ck-cart2-dados, .ck-cart2-rod { position: relative; z-index: 1; }
+  .ck-cart2-top { display: flex; justify-content: space-between; align-items: flex-start; line-height: 0; }
+  .ck-cart2-selo { padding: 6px 12px; border-radius: 999px; background: var(--amber, #FFBE00); color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1; box-shadow: 0 6px 14px -6px rgba(15, 27, 105, .35); animation: ck-ficha-in .35s var(--ease-out, ease-out); }
+  .ck-cart2-dados { margin-top: 18px; max-width: 54%; display: grid; gap: 2px; }
+  .ck-cart2-nome { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 38px; line-height: 1.05; letter-spacing: -.03em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ck-cart2-nome.vz { font-size: 26px; color: rgba(15, 27, 105, .28); }
+  .ck-cart2-sub { margin: 0; font-size: 15px; color: var(--muted); }
+  .ck-cart2-sub.vz { color: rgba(15, 27, 105, .3); }
+  .ck-cart2-campo { margin-top: 14px; display: grid; gap: 1px; }
+  .ck-cart2-campo small { font-size: 12px; color: var(--muted); }
+  .ck-cart2-campo b { font-family: var(--f-display); font-size: 20px; font-weight: 700; letter-spacing: -.01em; animation: ck-ficha-in .35s var(--ease-out, ease-out); }
+  .ck-cart2-campo b i { font-style: normal; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .ck-cart2-campo b.vz { font-family: inherit; font-size: 15px; font-weight: 600; color: rgba(15, 27, 105, .3); animation: none; }
+  .ck-cart2-rod { margin: auto 0 0; padding-top: 12px; border-top: 1.5px solid var(--teal); font-size: 14px; font-weight: 600; color: rgba(15, 27, 105, .55); }
+  .ck-cart2-rod b { color: var(--ink); }
+  .ck-cart2 + * { margin-top: 0; }
+}
+@media (min-width: 900px) and (max-width: 1180px) {
+  .ck-cart2 { margin-top: 48px; } .ck-cart2-nome { font-size: 32px; } .ck-cart2-pet { width: 60%; right: 0; max-height: calc(100% + 56px); } .ck-cart2-dados { max-width: 50%; }
+}
