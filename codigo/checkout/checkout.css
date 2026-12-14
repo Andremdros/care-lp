@@ -234,3 +234,47 @@ body.ck-body { background: #F4F5F7; color: var(--ink); }
   .ck-actions.is-pix .ck-next { flex: 1; justify-content: center; }
 }
 @media (min-width: 900px) { .ck-trocar { display: none; } }
+
+/* 14/12 · Pix recorrente: QR, valor, data de cobrança, texto curto e copia e cola (LP aprovada) */
+.ck-pix-data { display: flex; flex-direction: column; line-height: 1.15; }
+.ck-pix-data small { font-size: 13px; color: var(--muted); }
+.ck-pix-data b { font-size: 17px; font-weight: 700; }
+.ck-pix-txt { margin: 0 0 18px; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.ck-pix-txt b { color: var(--ink); }
+.ck-copia .ck-code { margin: 8px 0 10px; padding: 14px; }
+.ck-copia .ck-copy { height: 48px; padding: 0 20px; border-radius: 14px; font-size: 15px; }
+.ck-copia-dica { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+.ck-copia-dica b { color: var(--ink); }
+@media (max-width: 899px) {
+  .ck-h1 + .ck-pix { margin-top: 14px; }
+  .ck-pix { grid-template-columns: 1fr; justify-items: center; gap: 14px; padding: 18px 16px 14px; margin-bottom: 14px; }
+  .ck-pix-qr { width: 184px; padding: 8px; border-radius: 14px; }
+  .ck-pix-side { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: center; text-align: center; padding-top: 12px; border-top: 1px solid var(--line); }
+  .ck-pix-side > span + span { border-left: 1px solid var(--line); }
+  .ck-pix-valor b { font-size: 22px; }
+  .ck-pix-data b { font-size: 18px; font-family: var(--f-display); font-weight: 600; letter-spacing: -.02em; }
+  .ck-pix-wait { display: none; }
+  .ck-pix-txt { margin-bottom: 16px; text-align: center; }
+  .ck-copia .ck-copy { width: 100%; justify-content: center; }
+  .ck-copia-dica { text-align: center; }
+}
+
+/* 14/12 · Pix: código copia e cola embaixo do QR, botão de copiar embaixo do valor; botão de baixo só depois de copiar (celular) */
+.ck-pix { grid-template-areas: "qr" "cola" "side" "btn"; }
+.ck-pix-qr { grid-area: qr; }
+.ck-pix-cola { grid-area: cola; width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ck-pix-cola code { display: block; padding: 12px 14px; border-radius: 12px; background: #F5F7FA; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--muted); }
+.ck-pix-side { grid-area: side; }
+.ck-pix-btn { grid-area: btn; width: 100%; }
+.ck-pix-btn .ck-copy { width: 100%; height: 50px; justify-content: center; border-radius: 14px; font-size: 15px; }
+.ck-actions { transition: transform .35s var(--ease-out, ease-out), opacity .25s; }
+@media (min-width: 900px) {
+  .ck-pix { grid-template-columns: 220px 1fr; grid-template-areas: "qr side" "cola cola" "btn btn"; row-gap: 16px; }
+}
+@media (max-width: 899px) {
+  .ck-pix { grid-template-columns: 1fr; gap: 12px; }
+  .ck-pix-cola { text-align: left; }
+  .ck-pix-side { padding-top: 10px; }
+  .ck-actions.is-espera { transform: translateY(110%); opacity: 0; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ck-actions { transition: none; } }

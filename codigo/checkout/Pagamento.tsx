@@ -23,10 +23,10 @@ export function errosCartao(c: Cartao) {
 
 const Copy = () => <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></g></svg>;
 
-function CopyBtn({ texto, rotulo }: { texto: string; rotulo: string }) {
+function CopyBtn({ texto, rotulo, onCopiar }: { texto: string; rotulo: string; onCopiar?: () => void }) {
   const [ok, setOk] = useState(false);
   useEffect(() => { if (!ok) return; const t = setTimeout(() => setOk(false), 2200); return () => clearTimeout(t); }, [ok]);
-  const copiar = async () => { try { await navigator.clipboard.writeText(texto); } catch { /* prévia sem área de transferência */ } setOk(true); };
+  const copiar = async () => { try { await navigator.clipboard.writeText(texto); } catch { /* prévia sem área de transferência */ } setOk(true); onCopiar?.(); };
   return (
     <button type="button" className={`ck-copy${ok ? ' ok' : ''}`} onClick={copiar}>
       <Copy />{ok ? 'Copiado!' : rotulo}
@@ -91,28 +91,25 @@ function QR({ seed = 7 }: { seed?: number }) {
   );
 }
 
-export function TelaPix({ valor, pet, dia }: { valor: number; pet: string; dia: number }) {
+export function TelaPix({ valor, pet, dia, onCopiar }: { valor: number; pet: string; dia: number; onCopiar?: () => void }) {
   const codigo = `00020126580014BR.GOV.BCB.PIX0136care-mockup-${pet.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '') || 'pet'}-recorrente520400005303986540${String(valor.toFixed(2)).length}${valor.toFixed(2)}5802BR5913CARE MOCKUP6006RECIFE62070503***6304A1B2`;
   return (
     <>
       <h1 className="ck-h1">Autorize o Pix recorrente.</h1>
-      <p className="ck-lead">Autorize uma vez no app do banco e a mensalidade sai sozinha todo mês.</p>
       <div className="ck-pix">
         <div className="ck-pix-qr"><QR /></div>
+        <div className="ck-pix-cola">
+          <span className="ck-label">Pix copia e cola</span>
+          <code>{codigo}</code>
+        </div>
         <div className="ck-pix-side">
           <span className="ck-pix-valor"><small>Valor mensal</small><b className="ck-num">R$ {brl(valor)}</b></span>
-          <span className="ck-pix-timer"><i />Cobrança todo dia <b className="ck-num">{dia}</b></span>
+          <span className="ck-pix-data"><small>Data de cobrança</small><b>Todo dia <span className="ck-num">{dia}</span></b></span>
           <span className="ck-pix-wait"><i className="ck-dot" />Aguardando autorização</span>
         </div>
+        <div className="ck-pix-btn"><CopyBtn texto={codigo} rotulo="Copiar código Pix" onCopiar={onCopiar} /></div>
       </div>
-      <span className="ck-label">Código da autorização (copia e cola)</span>
-      <div className="ck-code"><code>{codigo}</code><CopyBtn texto={codigo} rotulo="Copiar código" /></div>
-      <ol className="ck-how">
-        <li>Abra o app do banco e entre em <b>Pix</b>.</li>
-        <li>Leia o QR code ou cole o código e confira: <b>Care, R$ {brl(valor)} por mês</b>.</li>
-        <li>Autorize a cobrança mensal. Pronto, as próximas mensalidades saem sozinhas.</li>
-      </ol>
-      <p className="ck-fine">Você pode cancelar a autorização no app do banco quando quiser. Protótipo: o QR code é ilustrativo.</p>
+      <p className="ck-pix-txt">Cole o código no app do seu banco, em <b>Pix copia e cola</b>, ou leia o QR code. Você autoriza <b>uma vez só</b> e a mensalidade é paga sozinha todo dia {dia}.</p>
     </>
   );
 }

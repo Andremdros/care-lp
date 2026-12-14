@@ -68,9 +68,11 @@ export default function Checkout() {
   const [pag, setPag] = useState<Pagamento>('cartao');
   const [dia, setDia] = useState(10);
   const [aceite, setAceite] = useState(false);
+  const [copiou, setCopiou] = useState(false);
 
   useEffect(() => { document.body.classList.add('ck-body'); window.scrollTo(0, 0); return () => document.body.classList.remove('ck-body'); }, []);
   useEffect(() => { top.current?.scrollIntoView({ block: 'start' }); setTentou(false); }, [passo, fase]);
+  useEffect(() => { setCopiou(false); }, [fase, pag]);
 
   const p = PLANOS[plano];
   const preco = p.precos[faixa ?? 0];
@@ -108,7 +110,7 @@ export default function Checkout() {
   const setC = (k: keyof Cartao, mask?: (v: string) => string) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setCartao(c => ({ ...c, [k]: mask ? mask(e.target.value) : e.target.value }));
   const proxCobranca = useMemo(() => { const d = new Date(); d.setMonth(d.getMonth() + 1, dia); return d.toLocaleDateString('pt-BR'); }, [dia]);
-  const rotuloPagar = pag === 'cartao' ? <>Pagar<span className="ck-desk"> R$ {brl(preco)}</span></> : pag === 'pix' ? 'Já autorizei' : 'Já paguei o boleto';
+  const rotuloPagar = pag === 'cartao' ? <>Pagar<span className="ck-desk"> R$ {brl(preco)}</span></> : pag === 'pix' ? 'Já paguei' : 'Já paguei o boleto';
   const [busca, setBusca] = useState<'' | 'buscando' | 'ok'>('');
   const buscaT = useRef(0);
   useEffect(() => () => clearTimeout(buscaT.current), []);
@@ -206,7 +208,7 @@ export default function Checkout() {
                       {(label, error, input) => <Field key={label} label={label} error={error}>{input}</Field>}
                     </TelaCartao>
                   )}
-                  {fase === 'pagar' && pag === 'pix' && <><TelaPix valor={preco} pet={nomePet} dia={dia} /><button type="button" className="ck-trocar" onClick={() => setFase('form')}>Trocar forma de pagamento</button></>}
+                  {fase === 'pagar' && pag === 'pix' && <><TelaPix valor={preco} pet={nomePet} dia={dia} onCopiar={() => setCopiou(true)} /><button type="button" className="ck-trocar" onClick={() => setFase('form')}>Trocar forma de pagamento</button></>}
                   {fase === 'pagar' && pag === 'boleto' && <TelaBoleto valor={preco} email={tutor.email} />}
 
                   {passo === 3 && fase === 'form' && (
@@ -234,7 +236,7 @@ export default function Checkout() {
                 </motion.section>
               </AnimatePresence>
 
-              <div className={`ck-actions${fase === 'pagar' && pag === 'pix' ? ' is-pix' : ''}`}>
+              <div className={`ck-actions${fase === 'pagar' && pag === 'pix' ? ` is-pix${copiou ? '' : ' is-espera'}` : ''}`}>
                 <span className="ck-actions-price"><small>{p.nome}</small><b className="ck-num">R$ {brl(preco)}<i>/mês</i></b></span>
                 {passo > 0 && <button type="button" className="ck-back" disabled={processando} onClick={() => (fase === 'pagar' ? setFase('form') : setPasso(passo - 1))}>Voltar</button>}
                 <button type="button" className={`btn btn-amber ck-next${processando ? ' is-busy' : ''}`} onClick={avancar} disabled={processando} aria-busy={processando}>
