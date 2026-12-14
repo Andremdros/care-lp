@@ -3,6 +3,7 @@ import { PLANOS, FAIXAS, brl } from '../site/data';
 import { savePetName } from '../checkout/masks';
 import Contratacao from './Contratacao';
 import './lp.css';
+import PertoDeVoce from './PertoDeVoce';
 
 /* Landing page aprovada (Figma "care", frame 157:876, modelo B). Rota #lp. */
 
@@ -364,6 +365,7 @@ export default function LP() {
         <hr className="lp-rule" />
         <Depoimentos />
       </main>
+      <PertoDeVoce />
       <Footer />
       {pet !== null && <Contratacao pet={pet} faixaInicial={faixa} onClose={fechar} />}
     </div>

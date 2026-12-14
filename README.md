@@ -9,7 +9,7 @@ Landing page de venda do **plano de saúde pet da Care** (cães e gatos), feita 
 |---|---|
 | ![Topo no celular](docs/topo-celular-390.jpg) | ![Topo no computador](docs/topo-computador-1440.jpg) |
 
-> **Protótipo.** Nada é enviado nem cobrado. Nomes, CPF, e-mail, QR code do Pix, boleto e depoimentos são de exemplo (tutora fictícia: Ana Souza; pet: Paçoca).
+> **Protótipo.** Nada é enviado nem cobrado. Nomes, CPF, e-mail, QR code do Pix recorrente, boleto e depoimentos são de exemplo (tutora fictícia: Ana Souza; pet: Paçoca).
 
 ---
 
@@ -22,6 +22,7 @@ Landing page de venda do **plano de saúde pet da Care** (cães e gatos), feita 
    - O botão amarelo do campo tem seta azul-marinho e vira "Ver planos" quando o nome é digitado.
 2. **Faixa corrida** com os diferenciais (sem coparticipação, mesmo preço para qualquer raça, telemedicina 24h…).
 3. **Números:** +300 clínicas, telemedicina 24h, 8 estados, 0% de coparticipação.
+   - **Clínicas perto de você** (14/12): o botão "Usar minha localização" pede permissão ao navegador e mostra as 3 clínicas credenciadas mais próximas; também aceita CEP ou cidade. Base: rede credenciada do site da Care.
 4. **Planos:** Fast, Clássico, Plus (destaque), Premium e Max, com troca de cão/gato e de idade (0 a 5, 6 a 9, 10 a 14 anos).
 5. **Comparativo de coberturas** com busca ("castração", "raio X"…) e carências.
 6. **Depoimentos** (textos provisórios do Figma) com rastro de patinhas amarelas animado.
@@ -48,7 +49,7 @@ Landing page de venda do **plano de saúde pet da Care** (cães e gatos), feita 
 - **Etiqueta de preço** no topo (escolhida entre 5 opções de selo).
 - **Painel de planos, checkout e telas de pagamento** não estão no Figma.
 - **CEP removido** do cadastro. Atenção: a regra de negócio pede endereço completo do tutor.
-- **Pix incluído** a pedido, embora a regra de negócio cite só cartão e boleto (gateway Asaas).
+- **Formas de pagamento:** cartão de crédito, boleto e Pix recorrente (autoriza uma vez no banco e a mensalidade é paga sozinha todo mês), definidas em 14/12. Gateway Asaas.
 - **Preços** vêm da tabela de planos do site (`site/src/site/data.ts`).
 
 ## Pendências
@@ -67,6 +68,7 @@ A página faz parte do projeto `site` (Vite + React + TypeScript) e abre pela ro
 | `codigo/lp/LP.tsx` | A página: topo, faixa, números, planos, comparativo, depoimentos, rodapé |
 | `codigo/lp/Contratacao.tsx` | Tela cheia "Escolha o plano" |
 | `codigo/lp/lp.css` | Estilos da LP (celular primeiro; computador a partir de 900px) |
+| `codigo/rede/geo.ts` | Distâncias, busca por CEP/cidade e localização do usuário (usado pelo bloco de clínicas) |
 | `codigo/checkout/` | Checkout, telas de pagamento (`Pagamento.tsx`) e máscaras |
 | `codigo/assets/` | Imagens e ícones exportados do Figma |
 

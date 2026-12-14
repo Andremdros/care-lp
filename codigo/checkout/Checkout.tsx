@@ -12,7 +12,7 @@ import './checkout.css';
 type Especie = 'cao' | 'gato';
 type Pagamento = 'cartao' | 'pix' | 'boleto';
 const PASSOS = ['Seu pet', 'Plano', 'Seus dados', 'Pagamento'];
-const NOME_PAG: Record<Pagamento, string> = { cartao: 'Cartão de crédito', pix: 'Pix', boleto: 'Boleto' };
+const NOME_PAG: Record<Pagamento, string> = { cartao: 'Cartão de crédito', pix: 'Pix recorrente', boleto: 'Boleto' };
 type Fase = 'form' | 'pagar' | 'splash' | 'done';
 const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -107,7 +107,7 @@ export default function Checkout() {
   const setC = (k: keyof Cartao, mask?: (v: string) => string) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setCartao(c => ({ ...c, [k]: mask ? mask(e.target.value) : e.target.value }));
   const proxCobranca = useMemo(() => { const d = new Date(); d.setMonth(d.getMonth() + 1, dia); return d.toLocaleDateString('pt-BR'); }, [dia]);
-  const rotuloPagar = pag === 'cartao' ? <>Pagar<span className="ck-desk"> R$ {brl(preco)}</span></> : pag === 'pix' ? 'Já fiz o Pix' : 'Já paguei o boleto';
+  const rotuloPagar = pag === 'cartao' ? <>Pagar<span className="ck-desk"> R$ {brl(preco)}</span></> : pag === 'pix' ? 'Já autorizei' : 'Já paguei o boleto';
   const [busca, setBusca] = useState<'' | 'buscando' | 'ok'>('');
   const buscaT = useRef(0);
   useEffect(() => () => clearTimeout(buscaT.current), []);
@@ -141,7 +141,7 @@ export default function Checkout() {
               <div className="ck-progress" aria-label={`Passo ${passo + 1} de 4: ${PASSOS[passo]}`}>
                 {PASSOS.map((s, i) => <i key={s} className={i <= passo ? 'on' : ''} />)}
               </div>
-              <p className="ck-step">Passo {passo + 1} de 4 · {fase === 'pagar' ? `Pagamento com ${({ cartao: 'cartão', pix: 'Pix', boleto: 'boleto' } as const)[pag]}` : PASSOS[passo]}</p>
+              <p className="ck-step">Passo {passo + 1} de 4 · {fase === 'pagar' ? `Pagamento com ${({ cartao: 'cartão', pix: 'Pix recorrente', boleto: 'boleto' } as const)[pag]}` : PASSOS[passo]}</p>
 
               <AnimatePresence mode="wait">
                 <motion.section key={fase === 'pagar' ? `pagar-${pag}` : passo} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ type: 'spring', stiffness: 360, damping: 36 }}>
@@ -205,7 +205,7 @@ export default function Checkout() {
                       {(label, error, input) => <Field key={label} label={label} error={error}>{input}</Field>}
                     </TelaCartao>
                   )}
-                  {fase === 'pagar' && pag === 'pix' && <TelaPix valor={preco} pet={nomePet} />}
+                  {fase === 'pagar' && pag === 'pix' && <TelaPix valor={preco} pet={nomePet} dia={dia} />}
                   {fase === 'pagar' && pag === 'boleto' && <TelaBoleto valor={preco} email={tutor.email} />}
 
                   {passo === 3 && fase === 'form' && (
@@ -213,8 +213,8 @@ export default function Checkout() {
                       <h1 className="ck-h1">Como prefere pagar?</h1>
                       <div className="ck-col" role="radiogroup">
                         <Option on={pag === 'cartao'} onClick={() => setPag('cartao')}><b>Cartão de crédito</b><small>Cobrança automática todo mês</small></Option>
-                        <Option on={pag === 'pix'} onClick={() => setPag('pix')}><b>Pix</b><small>Código enviado todo mês por e-mail e WhatsApp</small></Option>
                         <Option on={pag === 'boleto'} onClick={() => setPag('boleto')}><b>Boleto</b><small>Também fica no App Care</small></Option>
+                        <Option on={pag === 'pix'} onClick={() => setPag('pix')}><b>Pix recorrente</b><small>Autorize uma vez no app do banco e a mensalidade é paga sozinha todo mês</small></Option>
                       </div>
                       <fieldset className="ck-group">
                         <legend className="ck-label">Dia do vencimento</legend>
@@ -227,7 +227,7 @@ export default function Checkout() {
                         <span>Li e aceito o <a href="#" onClick={e => e.preventDefault()}>regulamento do plano</a>, incluindo as carências.</span>
                       </label>
                       {err('aceite') && <span className="ck-error" role="alert">{err('aceite')}</span>}
-                      <p className="ck-fine">No próximo passo você paga com {pag === 'pix' ? 'Pix' : NOME_PAG[pag].toLowerCase()}, em ambiente seguro do parceiro de cobrança.</p>
+                      <p className="ck-fine">No próximo passo você paga com {pag === 'pix' ? 'Pix recorrente' : NOME_PAG[pag].toLowerCase()}, em ambiente seguro do parceiro de cobrança.</p>
                     </>
                   )}
                 </motion.section>

@@ -66,6 +66,7 @@ body.ck-body { background: #F4F5F7; color: var(--ink); }
 .ck-actions-price i { font-style: normal; font-size: 12px; font-weight: 500; color: var(--muted); }
 .ck-back { height: 52px; padding: 0 6px; border: 0; background: none; font-size: 15px; font-weight: 600; color: var(--muted); cursor: pointer; }
 .ck-next { height: 52px; border-radius: 14px; padding: 0 18px; white-space: nowrap; }
+@media (max-width: 400px) { .ck-actions { gap: 6px; padding-inline: 12px; } .ck-actions-price b { font-size: 17px; } .ck-next { padding: 0 12px; font-size: 15px; } .ck-back { padding: 0 4px; } }
 .ck-next:focus-visible, .ck-opt:focus-visible, .ck-days button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
 .ck-desk { display: none; }

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { brl } from '../site/data';
 
-/* Telas de pagamento do checkout (mockup): cartão, Pix com QR code e boleto,
+/* Telas de pagamento do checkout (mockup): cartão, Pix recorrente (autorização com QR code) e boleto,
    mais a tela de abertura "Compra confirmada". Nada é cobrado: os códigos são fictícios. */
 
 export const maskCartao = (v: string) => v.replace(/\D/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ');
@@ -79,7 +79,7 @@ function QR({ seed = 7 }: { seed?: number }) {
     return out;
   }, [seed]);
   return (
-    <svg viewBox={`-2 -2 ${n + 4} ${n + 4}`} className="ck-qr" role="img" aria-label="QR code do Pix">
+    <svg viewBox={`-2 -2 ${n + 4} ${n + 4}`} className="ck-qr" role="img" aria-label="QR code da autorização do Pix recorrente">
       <rect x="-2" y="-2" width={n + 4} height={n + 4} fill="#fff" />
       <g fill="#0F1B69">
         {cells.map(([r, c]) => <rect key={`${r}-${c}`} x={c + .06} y={r + .06} width=".88" height=".88" rx=".22" />)}
@@ -91,31 +91,28 @@ function QR({ seed = 7 }: { seed?: number }) {
   );
 }
 
-export function TelaPix({ valor, pet }: { valor: number; pet: string }) {
-  const [resta, setResta] = useState(30 * 60);
-  useEffect(() => { const t = setInterval(() => setResta(s => Math.max(0, s - 1)), 1000); return () => clearInterval(t); }, []);
-  const codigo = `00020126580014BR.GOV.BCB.PIX0136care-mockup-${pet.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '') || 'pet'}-exemplo520400005303986540${String(valor.toFixed(2)).length}${valor.toFixed(2)}5802BR5913CARE MOCKUP6006RECIFE62070503***6304A1B2`;
-  const mm = String(Math.floor(resta / 60)).padStart(2, '0'), ss = String(resta % 60).padStart(2, '0');
+export function TelaPix({ valor, pet, dia }: { valor: number; pet: string; dia: number }) {
+  const codigo = `00020126580014BR.GOV.BCB.PIX0136care-mockup-${pet.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '') || 'pet'}-recorrente520400005303986540${String(valor.toFixed(2)).length}${valor.toFixed(2)}5802BR5913CARE MOCKUP6006RECIFE62070503***6304A1B2`;
   return (
     <>
-      <h1 className="ck-h1">Pague com Pix.</h1>
-      <p className="ck-lead">Abra o app do seu banco, escolha Pix e leia o QR code. A confirmação é na hora.</p>
+      <h1 className="ck-h1">Autorize o Pix recorrente.</h1>
+      <p className="ck-lead">Autorize uma vez no app do banco e a mensalidade é paga sozinha todo mês.</p>
       <div className="ck-pix">
         <div className="ck-pix-qr"><QR /></div>
         <div className="ck-pix-side">
-          <span className="ck-pix-valor"><small>Valor</small><b className="ck-num">R$ {brl(valor)}</b></span>
-          <span className="ck-pix-timer" role="timer" aria-label={`Código expira em ${mm} minutos e ${ss} segundos`}><i />Expira em <b className="ck-num">{mm}:{ss}</b></span>
-          <span className="ck-pix-wait"><i className="ck-dot" />Aguardando pagamento</span>
+          <span className="ck-pix-valor"><small>Valor mensal</small><b className="ck-num">R$ {brl(valor)}</b></span>
+          <span className="ck-pix-timer"><i />Cobrança todo dia <b className="ck-num">{dia}</b></span>
+          <span className="ck-pix-wait"><i className="ck-dot" />Aguardando autorização</span>
         </div>
       </div>
-      <span className="ck-label">Pix copia e cola</span>
+      <span className="ck-label">Código da autorização (copia e cola)</span>
       <div className="ck-code"><code>{codigo}</code><CopyBtn texto={codigo} rotulo="Copiar código" /></div>
       <ol className="ck-how">
         <li>Abra o app do banco e entre em <b>Pix</b>.</li>
-        <li>Escolha <b>Ler QR code</b> ou <b>Pix copia e cola</b>.</li>
-        <li>Confira o valor e confirme. Pronto.</li>
+        <li>Leia o QR code ou cole o código e confira: <b>Care, R$ {brl(valor)} por mês</b>.</li>
+        <li>Autorize a cobrança mensal. Pronto, as próximas mensalidades saem sozinhas.</li>
       </ol>
-      <p className="ck-fine">Nos próximos meses, o código chega por e-mail e WhatsApp. Protótipo: o QR code é ilustrativo.</p>
+      <p className="ck-fine">Você pode cancelar a autorização no app do banco quando quiser. Protótipo: o QR code é ilustrativo.</p>
     </>
   );
 }
