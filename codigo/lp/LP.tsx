@@ -4,6 +4,7 @@ import { savePetName } from '../checkout/masks';
 import Contratacao from './Contratacao';
 import './lp.css';
 import PertoDeVoce, { BuscaRede } from './PertoDeVoce';
+import Whats from './Whats';
 
 /* Landing page aprovada (Figma "care", frame 157:876, modelo B). Rota #lp. */
 
@@ -369,6 +370,7 @@ export default function LP() {
       </main>
       <PertoDeVoce />
       <Footer />
+      <Whats />
       {pet !== null && <Contratacao pet={pet} faixaInicial={faixa} onClose={fechar} />}
     </div>
   );

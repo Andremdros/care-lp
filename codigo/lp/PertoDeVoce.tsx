@@ -8,7 +8,7 @@ import { CLINICAS, TIPO, km, fmtKm, localizar, minhaLocalizacao, rotaUrl, telUrl
 import './perto.css';
 
 type Estado = { fase: 'inicio' } | { fase: 'buscando' } | { fase: 'ok'; origem: Ponto; lista: (Clinica & { d: number })[]; naCidade?: number } | { fase: 'erro'; msg: string };
-type Pedido = { texto?: string; uf?: string };
+type Pedido = { texto?: string; uf?: string; gps?: boolean };
 
 const TOTAL = CLINICAS.length;
 const EVENTO = 'care:buscar-rede';
@@ -45,6 +45,41 @@ export function pedirBusca(p: Pedido) {
   window.dispatchEvent(new CustomEvent<Pedido>(EVENTO, { detail: p }));
 }
 
+/** Campo de cidade ou CEP com até 5 sugestões da própria base (substitui o <datalist> do navegador). */
+function CampoCidade({ id, valor, setValor, onBuscar, placeholder, classe, botao }: { id: string; valor: string; setValor: (v: string) => void; onBuscar: (v: string) => void; placeholder: string; classe: string; botao: React.ReactNode }) {
+  const [aberto, setAberto] = useState(false);
+  const [ativo, setAtivo] = useState(-1);
+  const q = norm(valor);
+  const sug = q.length < 2 || /^\d/.test(q) ? [] : CIDADES.filter(c => norm(c.nome).startsWith(q) || norm(c.nome).includes(' ' + q)).slice(0, 5);
+  const mostrar = aberto && sug.length > 0 && !(sug.length === 1 && norm(sug[0].nome) === q);
+  const escolher = (nome: string) => { setValor(nome); setAberto(false); onBuscar(nome); };
+  return (
+    <form className={classe} role="search" onSubmit={e => { e.preventDefault(); setAberto(false); if (valor.trim()) onBuscar(valor.trim()); }}>
+      <label htmlFor={id} className="pv-sr">Sua cidade ou CEP</label>
+      <input id={id} value={valor} placeholder={placeholder} autoComplete="off" role="combobox" aria-expanded={mostrar} aria-controls={id + '-l'} aria-autocomplete="list"
+        onChange={e => { setValor(e.target.value); setAberto(true); setAtivo(-1); }}
+        onFocus={() => setAberto(true)} onBlur={() => setTimeout(() => setAberto(false), 120)}
+        onKeyDown={e => {
+          if (!mostrar) return;
+          if (e.key === 'ArrowDown') { e.preventDefault(); setAtivo(a => (a + 1) % sug.length); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); setAtivo(a => (a - 1 + sug.length) % sug.length); }
+          else if (e.key === 'Enter' && ativo >= 0) { e.preventDefault(); escolher(sug[ativo].nome); }
+          else if (e.key === 'Escape') setAberto(false);
+        }} />
+      {botao}
+      {mostrar && (
+        <ul className="pv-sug" id={id + '-l'} role="listbox">
+          {sug.map((c, i) => (
+            <li key={c.uf + c.nome} role="option" aria-selected={i === ativo} onMouseDown={e => { e.preventDefault(); escolher(c.nome); }}>
+              <b>{c.nome}</b><span>{c.uf} · {c.n} {c.n === 1 ? 'lugar' : 'lugares'}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </form>
+  );
+}
+
 const Pino = () => <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" /></svg>;
 
 export default function PertoDeVoce() {
@@ -75,6 +110,7 @@ export default function PertoDeVoce() {
       const p = (e as CustomEvent<Pedido>).detail || {};
       if (p.uf) setUf(p.uf);
       if (p.texto) { setTexto(p.texto); buscarTexto(p.texto); }
+      else if (p.gps) buscar(minhaLocalizacao);
     };
     window.addEventListener(EVENTO, ouvir);
     return () => window.removeEventListener(EVENTO, ouvir);
@@ -123,12 +159,8 @@ export default function PertoDeVoce() {
           </button>
           <p className="pv-aviso">O navegador vai pedir sua permissão. A localização serve só para achar as clínicas e não fica salva.</p>
 
-          <form className="pv-busca" onSubmit={e => { e.preventDefault(); if (texto.trim()) buscarTexto(texto); }}>
-            <label htmlFor="pv-cep" className="pv-sr">CEP ou cidade</label>
-            <input id="pv-cep" value={texto} onChange={e => setTexto(e.target.value)} placeholder="Ou digite seu CEP ou cidade" list="pv-cidades" autoComplete="off" />
-            <button type="submit" disabled={st.fase === 'buscando'}>Buscar</button>
-          </form>
-          <datalist id="pv-cidades">{CIDADES.map(c => <option key={c.uf + c.nome} value={c.nome}>{c.uf}</option>)}</datalist>
+          <CampoCidade id="pv-cep" classe="pv-busca" valor={texto} setValor={setTexto} onBuscar={buscarTexto} placeholder="Ou digite sua cidade ou CEP"
+            botao={<button type="submit" disabled={st.fase === 'buscando'}>Buscar</button>} />
 
           {st.fase === 'erro' && <p className="pv-erro" role="alert">{st.msg}</p>}
 
@@ -166,21 +198,16 @@ export default function PertoDeVoce() {
   );
 }
 
-/** Barra curta logo depois do topo: "Onde tem rede Care?" com busca e atalhos por estado. */
+/** Barra curta logo depois do topo: um campo só, "Onde tem rede Care?". */
 export function BuscaRede() {
   const [t, setT] = useState('');
   return (
     <section className="br" aria-labelledby="br-t">
       <div className="br-in">
-        <p className="br-t" id="br-t"><Pino /> <span>Onde tem rede Care? <small>{TOTAL} lugares em {ESTADOS.length} estados</small></span></p>
-        <form className="br-form" onSubmit={e => { e.preventDefault(); pedirBusca(t.trim() ? { texto: t.trim() } : {}); }}>
-          <label htmlFor="br-q" className="pv-sr">Sua cidade ou CEP</label>
-          <input id="br-q" value={t} onChange={e => setT(e.target.value)} placeholder="Sua cidade ou CEP" list="pv-cidades" autoComplete="off" />
-          <button type="submit">Buscar</button>
-        </form>
-        <div className="br-ufs" role="group" aria-label="Ver a rede por estado">
-          {ESTADOS.map(e => <button key={e.uf} type="button" onClick={() => pedirBusca({ uf: e.uf })} title={`${e.nome}: ${e.total} lugares`}>{e.uf}</button>)}
-        </div>
+        <p className="br-t" id="br-t"><Pino /><span>Onde tem rede Care?<small>{TOTAL} lugares credenciados em {ESTADOS.length} estados</small></span></p>
+        <CampoCidade id="br-q" classe="br-form" valor={t} setValor={setT} onBuscar={v => pedirBusca({ texto: v })} placeholder="Digite sua cidade ou CEP"
+          botao={<button type="submit" aria-label="Buscar clínicas"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>} />
+        <button type="button" className="br-gps" onClick={() => pedirBusca({ gps: true })}><Pino />Perto de mim</button>
       </div>
     </section>
   );
