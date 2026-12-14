@@ -3,7 +3,7 @@ import { PLANOS, FAIXAS, brl } from '../site/data';
 import { savePetName } from '../checkout/masks';
 import Contratacao from './Contratacao';
 import './lp.css';
-import PertoDeVoce from './PertoDeVoce';
+import PertoDeVoce, { BuscaRede } from './PertoDeVoce';
 
 /* Landing page aprovada (Figma "care", frame 157:876, modelo B). Rota #lp. */
 
@@ -358,6 +358,7 @@ export default function LP() {
       <Header />
       <main>
         <Hero onOpen={setPet} />
+        <BuscaRede />
         <Marquee />
         <Bento />
         <hr className="lp-rule" />

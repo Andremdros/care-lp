@@ -22,7 +22,7 @@ Landing page de venda do **plano de saúde pet da Care** (cães e gatos), feita 
    - O botão amarelo do campo tem seta azul-marinho e vira "Ver planos" quando o nome é digitado.
 2. **Faixa corrida** com os diferenciais (sem coparticipação, mesmo preço para qualquer raça, telemedicina 24h…).
 3. **Números:** +300 clínicas, telemedicina 24h, 8 estados, 0% de coparticipação.
-   - **Clínicas perto de você** (14/12): o botão "Usar minha localização" pede permissão ao navegador e mostra as 3 clínicas credenciadas mais próximas; também aceita CEP ou cidade. Base: rede credenciada do site da Care.
+   - **Clínicas perto de você** (14/12): o botão "Usar minha localização" pede permissão ao navegador e mostra as 3 clínicas credenciadas mais próximas; também aceita CEP ou cidade, ou a escolha do estado e da cidade em "Onde tem rede Care". Logo depois do topo há uma barra de busca da rede. Base: rede credenciada do site da Care.
 4. **Planos:** Fast, Clássico, Plus (destaque), Premium e Max, com troca de cão/gato e de idade (0 a 5, 6 a 9, 10 a 14 anos).
 5. **Comparativo de coberturas** com busca ("castração", "raio X"…) e carências.
 6. **Depoimentos** (textos provisórios do Figma) com rastro de patinhas amarelas animado.

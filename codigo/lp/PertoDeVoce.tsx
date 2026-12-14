@@ -1,13 +1,37 @@
-/* Clínicas perto de você (pedido de 14/12).
-   No celular, o botão pede a localização ao navegador; se a pessoa negar, dá para digitar CEP ou cidade.
+/* Rede credenciada nas LPs (pedidos de 14/12).
+   - PertoDeVoce: bloco "Tem clínica Care perto de você?". No celular, o botão pede a localização ao navegador;
+     também dá para digitar CEP ou cidade, ou escolher o estado e a cidade em "Onde tem rede Care".
+   - BuscaRede: barra curta logo depois do topo da LP. Ao buscar, rola até o bloco e já mostra o resultado.
    Usa a mesma base e as mesmas funções da página da rede credenciada (src/rede/geo.ts). */
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CLINICAS, TIPO, km, fmtKm, localizar, minhaLocalizacao, rotaUrl, telUrl, enderecoLinha, type Clinica, type Ponto } from '../rede/geo';
 import './perto.css';
 
-type Estado = { fase: 'inicio' } | { fase: 'buscando' } | { fase: 'ok'; origem: Ponto; lista: (Clinica & { d: number })[] } | { fase: 'erro'; msg: string };
+type Estado = { fase: 'inicio' } | { fase: 'buscando' } | { fase: 'ok'; origem: Ponto; lista: (Clinica & { d: number })[]; naCidade?: number } | { fase: 'erro'; msg: string };
+type Pedido = { texto?: string; uf?: string };
 
 const TOTAL = CLINICAS.length;
+const EVENTO = 'care:buscar-rede';
+const NOME_UF: Record<string, string> = { AL: 'Alagoas', BA: 'Bahia', CE: 'Ceará', PA: 'Pará', PB: 'Paraíba', PE: 'Pernambuco', RN: 'Rio Grande do Norte', SP: 'São Paulo' };
+
+/** Estados e cidades da base, com quantos lugares credenciados cada um tem (maior primeiro). */
+const ESTADOS = (() => {
+  const m = new Map<string, Map<string, number>>();
+  for (const c of CLINICAS) {
+    const uf = c.endereco.uf, ci = c.endereco.cidade;
+    if (!uf || !ci) continue;
+    if (!m.has(uf)) m.set(uf, new Map());
+    m.get(uf)!.set(ci, (m.get(uf)!.get(ci) || 0) + 1);
+  }
+  return [...m].map(([uf, cid]) => ({
+    uf, nome: NOME_UF[uf] || uf,
+    total: [...cid.values()].reduce((s, n) => s + n, 0),
+    cidades: [...cid].map(([nome, n]) => ({ nome, n })).sort((a, b) => b.n - a.n || a.nome.localeCompare(b.nome)),
+  })).sort((a, b) => b.total - a.total);
+})();
+const CIDADES = ESTADOS.flatMap(e => e.cidades.map(c => ({ ...c, uf: e.uf })));
+const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+
 /** Evita "1000 m": a partir de 975 m já mostra em km. */
 const dist = (d: number) => fmtKm(d < 0.975 ? d : Math.max(d, 1));
 
@@ -15,19 +39,52 @@ function maisPerto(origem: Ponto) {
   return CLINICAS.map(c => ({ ...c, d: km(origem, c) })).sort((a, b) => a.d - b.d).slice(0, 3);
 }
 
+/** Pede ao bloco que busque (de qualquer lugar da página) e rola até ele. */
+export function pedirBusca(p: Pedido) {
+  document.getElementById('clinicas-perto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  window.dispatchEvent(new CustomEvent<Pedido>(EVENTO, { detail: p }));
+}
+
+const Pino = () => <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" /></svg>;
+
 export default function PertoDeVoce() {
   const [st, setSt] = useState<Estado>({ fase: 'inicio' });
   const [texto, setTexto] = useState('');
+  const [uf, setUf] = useState<string | null>(null);
+  const res = useRef<HTMLDivElement>(null);
 
-  const buscar = async (fonte: () => Promise<Ponto>) => {
+  const buscar = async (fonte: () => Promise<Ponto>, cidade?: string) => {
     setSt({ fase: 'buscando' });
     try {
       const origem = await fonte();
-      setSt({ fase: 'ok', origem, lista: maisPerto(origem) });
+      const naCidade = cidade ? CIDADES.find(c => norm(c.nome) === norm(cidade))?.n : undefined;
+      setSt({ fase: 'ok', origem, lista: maisPerto(origem), naCidade });
     } catch (e) {
       setSt({ fase: 'erro', msg: e instanceof Error ? e.message : 'Não deu para buscar agora.' });
     }
   };
+  const buscarTexto = (t: string) => {
+    const cidade = CIDADES.find(c => norm(c.nome) === norm(t));
+    buscar(() => localizar(t), cidade?.nome);
+  };
+  const buscarCidade = (nome: string) => { setTexto(nome); buscarTexto(nome); };
+
+  // Pedidos vindos da barra do topo (BuscaRede).
+  useEffect(() => {
+    const ouvir = (e: Event) => {
+      const p = (e as CustomEvent<Pedido>).detail || {};
+      if (p.uf) setUf(p.uf);
+      if (p.texto) { setTexto(p.texto); buscarTexto(p.texto); }
+    };
+    window.addEventListener(EVENTO, ouvir);
+    return () => window.removeEventListener(EVENTO, ouvir);
+  });
+
+  useEffect(() => {
+    if (st.fase === 'ok' && res.current && res.current.getBoundingClientRect().top > window.innerHeight) res.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [st]);
+
+  const estado = ESTADOS.find(e => e.uf === uf);
 
   return (
     <section className="pv" id="clinicas-perto" aria-labelledby="pv-t">
@@ -35,27 +92,53 @@ export default function PertoDeVoce() {
         <div className="pv-txt">
           <p className="pv-kicker">Rede credenciada</p>
           <h2 id="pv-t">Tem clínica Care perto de você?</h2>
-          <p className="pv-lead">São {TOTAL} lugares credenciados. Veja os mais próximos antes de contratar.</p>
+          <p className="pv-lead">São {TOTAL} lugares credenciados em {ESTADOS.length} estados. Veja os mais próximos antes de contratar.</p>
+
+          <div className="pv-onde">
+            <p className="pv-onde-t">Onde tem rede Care</p>
+            <div className="pv-ufs" role="group" aria-label="Escolha o estado">
+              {ESTADOS.map(e => (
+                <button key={e.uf} type="button" className="pv-uf" aria-pressed={uf === e.uf} onClick={() => setUf(uf === e.uf ? null : e.uf)} title={e.nome}>
+                  <b>{e.uf}</b><span>{e.total}</span>
+                </button>
+              ))}
+            </div>
+            {estado && (
+              <div className="pv-cids">
+                <p className="pv-cids-t">{estado.nome}: {estado.total} lugares em {estado.cidades.length} {estado.cidades.length === 1 ? 'cidade' : 'cidades'}</p>
+                <ul>
+                  {estado.cidades.map(c => (
+                    <li key={c.nome}><button type="button" onClick={() => buscarCidade(c.nome)}>{c.nome}<span>{c.n}</span></button></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="pv-card">
           <button type="button" className="pv-gps" onClick={() => buscar(minhaLocalizacao)} disabled={st.fase === 'buscando'}>
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" /></svg>
+            <Pino />
             {st.fase === 'buscando' ? 'Procurando…' : 'Usar minha localização'}
           </button>
           <p className="pv-aviso">O navegador vai pedir sua permissão. A localização serve só para achar as clínicas e não fica salva.</p>
 
-          <form className="pv-busca" onSubmit={e => { e.preventDefault(); if (texto.trim()) buscar(() => localizar(texto)); }}>
+          <form className="pv-busca" onSubmit={e => { e.preventDefault(); if (texto.trim()) buscarTexto(texto); }}>
             <label htmlFor="pv-cep" className="pv-sr">CEP ou cidade</label>
-            <input id="pv-cep" value={texto} onChange={e => setTexto(e.target.value)} placeholder="Ou digite seu CEP ou cidade" inputMode="text" autoComplete="postal-code" />
+            <input id="pv-cep" value={texto} onChange={e => setTexto(e.target.value)} placeholder="Ou digite seu CEP ou cidade" list="pv-cidades" autoComplete="off" />
             <button type="submit" disabled={st.fase === 'buscando'}>Buscar</button>
           </form>
+          <datalist id="pv-cidades">{CIDADES.map(c => <option key={c.uf + c.nome} value={c.nome}>{c.uf}</option>)}</datalist>
 
           {st.fase === 'erro' && <p className="pv-erro" role="alert">{st.msg}</p>}
 
           {st.fase === 'ok' && (
-            <div className="pv-res" aria-live="polite">
-              <p className="pv-origem">Mais perto de <b>{st.origem.rotulo.toLowerCase() === 'sua localização' ? 'você' : st.origem.rotulo}</b></p>
+            <div className="pv-res" aria-live="polite" ref={res}>
+              <p className="pv-origem">
+                {st.naCidade
+                  ? <>Em <b>{st.origem.rotulo}</b>: {st.naCidade} {st.naCidade === 1 ? 'lugar credenciado' : 'lugares credenciados'}. Os 3 mais centrais:</>
+                  : <>Mais perto de <b>{st.origem.rotulo.toLowerCase() === 'sua localização' ? 'você' : st.origem.rotulo}</b></>}
+              </p>
               <ol className="pv-lista">
                 {st.lista.map(c => (
                   <li key={c.id}>
@@ -77,6 +160,26 @@ export default function PertoDeVoce() {
           )}
 
           <a className="pv-mapa" href="#rede-credenciada">Ver todas no mapa</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Barra curta logo depois do topo: "Onde tem rede Care?" com busca e atalhos por estado. */
+export function BuscaRede() {
+  const [t, setT] = useState('');
+  return (
+    <section className="br" aria-labelledby="br-t">
+      <div className="br-in">
+        <p className="br-t" id="br-t"><Pino /> <span>Onde tem rede Care? <small>{TOTAL} lugares em {ESTADOS.length} estados</small></span></p>
+        <form className="br-form" onSubmit={e => { e.preventDefault(); pedirBusca(t.trim() ? { texto: t.trim() } : {}); }}>
+          <label htmlFor="br-q" className="pv-sr">Sua cidade ou CEP</label>
+          <input id="br-q" value={t} onChange={e => setT(e.target.value)} placeholder="Sua cidade ou CEP" list="pv-cidades" autoComplete="off" />
+          <button type="submit">Buscar</button>
+        </form>
+        <div className="br-ufs" role="group" aria-label="Ver a rede por estado">
+          {ESTADOS.map(e => <button key={e.uf} type="button" onClick={() => pedirBusca({ uf: e.uf })} title={`${e.nome}: ${e.total} lugares`}>{e.uf}</button>)}
         </div>
       </div>
     </section>
