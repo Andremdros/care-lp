@@ -149,8 +149,8 @@ function Planos({ faixa, setFaixa }: { faixa: number; setFaixa: (n: number) => v
   const track = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const t = track.current; if (!t || t.scrollWidth <= t.clientWidth) return;
-    const plus = t.querySelector<HTMLElement>('.is-destaque');
-    if (plus) t.scrollLeft = plus.offsetLeft - (t.clientWidth - plus.offsetWidth) / 2;
+    const rec = t.querySelector<HTMLElement>('.is-destaque');
+    if (rec) t.scrollLeft = rec.offsetLeft - (t.clientWidth - rec.offsetWidth) / 2;
   }, []);
   const avatar = especie === 'cao' ? '/assets/lp/avatar-dog.webp' : '/assets/lp/avatar-cat.webp';
   return (
@@ -175,8 +175,9 @@ function Planos({ faixa, setFaixa }: { faixa: number; setFaixa: (n: number) => v
       </div>
       <div className="lp-cards" ref={track}>
         {PLANOS.map(p => (
-          <article className={`lp-card ${p.destaque ? 'is-destaque' : ''}`} key={p.nome}>
-            <h3>{p.nome}</h3>
+          <article className={`lp-card ${p.recomendado ? 'is-destaque' : ''} ${p.tag ? 'has-tag' : ''}`} key={p.nome}>
+            {p.recomendado && <span className="lp-card-selo">Recomendado</span>}
+            <h3>{p.nome}{p.tag && <em className="lp-card-tag">{p.tag}</em>}</h3>
             <p className="lp-card-resumo">{p.resumo}</p>
             <p className="lp-price"><small>R$</small>{brl(p.precos[faixa])}</p>
             <ul>{p.itens.map(it => <li key={it}><Plus size={12} />{it}</li>)}</ul>
@@ -232,7 +233,7 @@ function Compare({ faixa }: { faixa: number }) {
           <span role="columnheader" className="lp-th-cob">Cobertura</span>
           <span role="columnheader" className="lp-th-car">Carência</span>
           {PLANOS.map(p => (
-            <span role="columnheader" key={p.nome} className={`lp-th-plan ${p.destaque ? 'is-hl' : ''}`}>
+            <span role="columnheader" key={p.nome} className={`lp-th-plan ${p.recomendado ? 'is-hl' : ''}`}>
               <b>{p.nome}</b><small>R$ {brl(p.precos[faixa])}/mês</small>
             </span>
           ))}
@@ -249,7 +250,7 @@ function Compare({ faixa }: { faixa: number }) {
                   <span role="rowheader" className="lp-td-cob">{c.nome}<small className="lp-td-car-m">Carência: {c.carencia === '-' ? 'ver contrato' : c.carencia}</small></span>
                   <span role="cell" className="lp-td-car">{c.carencia}</span>
                   {PLANOS.map((p, i) => (
-                    <span role="cell" key={p.nome} className={`lp-td-plan ${p.destaque ? 'is-hl' : ''}`}>
+                    <span role="cell" key={p.nome} className={`lp-td-plan ${p.recomendado ? 'is-hl' : ''}`}>
                       {i >= c.desde
                         ? <span className="lp-ok"><Check /><span className="lp-sr">Coberto no {p.nome}</span></span>
                         : <span className="lp-no"><span className="lp-sr">Não coberto no {p.nome}</span></span>}

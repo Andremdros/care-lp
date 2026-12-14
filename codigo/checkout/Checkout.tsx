@@ -25,7 +25,7 @@ function faixaDoEndereco(): number | null {
 function planoDoEndereco() {
   const s = location.hash.split('/')[1];
   const i = PLANOS.findIndex(p => slug(p.nome) === s);
-  return i >= 0 ? i : PLANOS.findIndex(p => p.destaque);
+  return i >= 0 ? i : PLANOS.findIndex(p => p.recomendado);
 }
 
 const Check = () => <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
@@ -178,7 +178,7 @@ export default function Checkout() {
                       <div className="ck-col" role="radiogroup">
                         {PLANOS.map((pl, i) => (
                           <Option key={pl.nome} on={plano === i} onClick={() => setPlano(i)} className="ck-plan">
-                            <span className="ck-plan-top"><b>{pl.nome}</b>{pl.destaque && <em>Cobre cirurgias</em>}</span>
+                            <span className="ck-plan-top"><b>{pl.nome}</b>{pl.recomendado && <em>Recomendado</em>}{pl.tag && <em>{pl.tag}</em>}</span>
                             <span className="ck-plan-price ck-num">R$ {brl(pl.precos[faixa ?? 0])}<small>/mês</small></span>
                             <small className="ck-plan-items">{pl.itens.join(' · ')}</small>
                           </Option>

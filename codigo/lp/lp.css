@@ -168,11 +168,16 @@
 .lp-card li .lp-plus rect { fill: var(--teal); }
 .lp-card-go { align-self: flex-start; display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 20px; margin-top: 6px; border-radius: 999px; font-weight: 600; font-size: 14.5px; letter-spacing: -.01em; transition: background .2s; }
 .lp-card-go:hover { background: #EEF3F4; }
-.lp-card.is-destaque { background: var(--amber); width: 262px; padding: 30px 24px 22px; }
-.lp-card.is-destaque .lp-card-resumo, .lp-card.is-destaque .lp-price small { color: var(--navy); }
-.lp-card.is-destaque ul { border-top-color: rgba(15, 27, 105, .18); }
-.lp-card.is-destaque li .lp-plus rect { fill: var(--navy); }
-.lp-card.is-destaque .lp-card-go { background: var(--navy); color: #fff; height: 52px; padding: 0 24px; font-size: 16px; }
+/* Premium = recomendado: card maior, fundo claro com contorno âmbar (na faixa azul), selo e botão amarelo cheio */
+.lp-card { position: relative; }
+.lp-card.is-destaque { background: #F7F9FC; width: 262px; padding: 34px 24px 22px; box-shadow: 0 0 0 3px var(--amber), 0 24px 40px -18px rgba(0, 0, 0, .45); }
+.lp-card-selo { position: absolute; top: -13px; left: 22px; padding: 6px 12px; border-radius: 999px; background: var(--amber); color: var(--navy); font-size: 12px; font-weight: 700; letter-spacing: .02em; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .4); }
+.lp-card.is-destaque .lp-card-go { background: var(--amber); color: var(--navy); height: 52px; padding: 0 24px; font-size: 16px; box-shadow: 0 10px 20px -10px rgba(255, 190, 0, .9); }
+.lp-card.is-destaque .lp-card-go:hover { background: #FFC933; }
+/* Plus: só a tag "Cobre cirurgias" e botão de contorno, sem o destaque principal */
+.lp-card h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.lp-card-tag { font-family: var(--f-body); font-style: normal; font-size: 11.5px; font-weight: 700; letter-spacing: 0; line-height: 1; padding: 5px 9px; border-radius: 999px; background: var(--amber); color: var(--navy); }
+.lp-card.has-tag .lp-card-go { box-shadow: inset 0 0 0 1.5px var(--navy); }
 .lp-down { display: grid; place-items: center; margin: 8px auto 0; width: 48px; height: 48px; border-radius: 50%; animation: lp-bob 2.4s ease-in-out infinite; }
 @keyframes lp-bob { 50% { transform: translateY(5px); } }
 @media (prefers-reduced-motion: reduce) { .lp-down { animation: none; } }
@@ -286,6 +291,9 @@
 .lp-opt-name { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .lp-opt-name b { font-family: var(--f-display); font-weight: 500; font-size: 22px; letter-spacing: -.04em; }
 .lp-opt-name em { font-style: normal; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--amber); }
+/* selo do Premium (recomendado) sobre a borda do card */
+.lp-opt.is-destaque { margin-top: 8px; }
+.lp-opt-selo { position: absolute; top: -11px; left: 14px; z-index: 1; padding: 4px 10px; border-radius: 999px; background: var(--amber); color: var(--navy); font-size: 11.5px; font-weight: 700; line-height: 1.2; box-shadow: 0 4px 10px -4px rgba(15, 27, 105, .35); pointer-events: none; }
 .lp-opt-price { font-family: var(--f-display); font-weight: 500; font-size: 22px; letter-spacing: -.04em; white-space: nowrap; }
 .lp-opt-price small { font-size: 13px; letter-spacing: 0; color: var(--ink60); }
 .lp-opt-price small:first-child { margin-right: 2px; }
@@ -385,6 +393,9 @@
   .lp-card li .lp-plus { width: calc(11.7 * var(--k) * var(--u)); height: calc(11.7 * var(--k) * var(--u)); margin-top: calc(4.3 * var(--k) * var(--u)); }
   .lp-card-go { margin-top: calc(25.6 * var(--k) * var(--u)); height: calc(46.9 * var(--k) * var(--u)); padding: 0 calc(21.3 * var(--k) * var(--u)); font-size: max(12px, calc(14.9 * var(--k) * var(--u))); gap: calc(9 * var(--u)); }
   .lp-card.is-destaque .lp-card-go { height: calc(53.2 * var(--u)); padding: 0 calc(24.2 * var(--u)); font-size: max(13px, calc(16.9 * var(--u))); }
+  .lp-card.is-destaque { padding-top: calc(38 * var(--k) * var(--u)); }
+  .lp-card-selo { top: calc(-14 * var(--u)); left: calc(24 * var(--u)); padding: calc(7 * var(--u)) calc(13 * var(--u)); font-size: max(11px, calc(13 * var(--u))); }
+  .lp-card-tag { font-size: max(10px, calc(12 * var(--u))); padding: calc(5 * var(--u)) calc(9 * var(--u)); }
   .lp-card-go svg { width: calc(17 * var(--k) * var(--u)); height: auto; }
   .lp-down { margin-top: calc(32 * var(--u)); }
 
@@ -455,8 +466,8 @@
   .lp-opt-resumo li { display: flex; gap: 7px; }
   .lp-opt-resumo li::before, .lp-opt-resumo li + li::before { content: ''; flex: none; width: 6px; height: 6px; margin-top: 7px; border-radius: 50%; background: var(--teal); }
   .lp-opt-radio { top: 22px; right: 18px; }
-  .lp-opt.is-destaque { border-color: var(--amber); }
-  .lp-opt.is-destaque.is-on { border-color: var(--navy); }
+  .lp-opt.is-destaque { margin-top: 0; }
+  .lp-opt-selo { left: 18px; }
   .lp-sheet h2 { font-size: 44px; }
   .lp-sheet-body { padding: 18px 32px 32px; }
     .lp-sheet-foot { padding: 16px 32px; }

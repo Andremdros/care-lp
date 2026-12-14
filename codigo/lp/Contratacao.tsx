@@ -7,7 +7,7 @@ const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
  *  mostra o valor de cada plano para a idade escolhida e segue para o checkout (#contratar/<plano>/<faixa>). */
 export default function Contratacao({ pet, faixaInicial, onClose }: { pet: string; faixaInicial: number; onClose: () => void }) {
   const [faixa, setFaixa] = useState(faixaInicial);
-  const [plano, setPlano] = useState(() => PLANOS.findIndex(p => p.destaque));
+  const [plano, setPlano] = useState(() => PLANOS.findIndex(p => p.recomendado));
   const box = useRef<HTMLDivElement>(null);
   const p = PLANOS[plano];
 
@@ -58,10 +58,11 @@ export default function Contratacao({ pet, faixaInicial, onClose }: { pet: strin
 
           <div className="lp-sheet-plans" role="radiogroup" aria-label="Plano">
             {PLANOS.map((pl, i) => (
-              <div key={pl.nome} className={`lp-opt ${pl.destaque ? 'is-destaque' : ''} ${plano === i ? 'is-on' : ''}`}>
+              <div key={pl.nome} className={`lp-opt ${pl.recomendado ? 'is-destaque' : ''} ${plano === i ? 'is-on' : ''}`}>
+                {pl.recomendado && <span className="lp-opt-selo">Recomendado</span>}
                 <button type="button" role="radio" aria-checked={plano === i} className="lp-opt-sel" onClick={() => setPlano(i)}>
                   <span className="lp-opt-top">
-                    <span className="lp-opt-name"><b>{pl.nome}</b>{pl.destaque && <em>Cobre cirurgias</em>}</span>
+                    <span className="lp-opt-name"><b>{pl.nome}</b>{pl.tag && <em>{pl.tag}</em>}</span>
                     <span className="lp-opt-price"><small>R$</small>{brl(pl.precos[faixa])}<small>/mês</small></span>
                   </span>
                   <ul className="lp-opt-resumo">{pl.itens.map(it => <li key={it}>{it}</li>)}</ul>
