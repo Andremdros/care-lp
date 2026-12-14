@@ -4,6 +4,7 @@ import { Lockup, Arrow } from '../components/Brand';
 import { PLANOS, FAIXAS, brl } from '../site/data';
 import { maskCPF, maskPhone, validEmail, validPhone, readPetName, savePetName } from './masks';
 import { TelaCartao, TelaPix, TelaBoleto, Splash, CARTAO_VAZIO, errosCartao, type Cartao } from './Pagamento';
+import Lojas from './Lojas';
 
 /** Mockup: dados fictícios devolvidos pela "consulta" do CPF (nenhum dado real). */
 const DADOS_FICTICIOS = { nome: 'Ana Souza', email: 'ana.souza@exemplo.com', cel: '(81) 99876-5432' };
@@ -205,7 +206,7 @@ export default function Checkout() {
                       {(label, error, input) => <Field key={label} label={label} error={error}>{input}</Field>}
                     </TelaCartao>
                   )}
-                  {fase === 'pagar' && pag === 'pix' && <TelaPix valor={preco} pet={nomePet} dia={dia} />}
+                  {fase === 'pagar' && pag === 'pix' && <><TelaPix valor={preco} pet={nomePet} dia={dia} /><button type="button" className="ck-trocar" onClick={() => setFase('form')}>Trocar forma de pagamento</button></>}
                   {fase === 'pagar' && pag === 'boleto' && <TelaBoleto valor={preco} email={tutor.email} />}
 
                   {passo === 3 && fase === 'form' && (
@@ -233,7 +234,7 @@ export default function Checkout() {
                 </motion.section>
               </AnimatePresence>
 
-              <div className="ck-actions">
+              <div className={`ck-actions${fase === 'pagar' && pag === 'pix' ? ' is-pix' : ''}`}>
                 <span className="ck-actions-price"><small>{p.nome}</small><b className="ck-num">R$ {brl(preco)}<i>/mês</i></b></span>
                 {passo > 0 && <button type="button" className="ck-back" disabled={processando} onClick={() => (fase === 'pagar' ? setFase('form') : setPasso(passo - 1))}>Voltar</button>}
                 <button type="button" className={`btn btn-amber ck-next${processando ? ' is-busy' : ''}`} onClick={avancar} disabled={processando} aria-busy={processando}>
@@ -244,10 +245,21 @@ export default function Checkout() {
           </>
         ) : (
           <motion.main className="ck-done" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 28 }}>
-            <span className="ck-done-ic"><Check /></span>
-            <h1 className="ck-h1">{nomePet} agora tem Care.</h1>
-            <p className="ck-lead">Enviamos o contrato e os próximos passos para <b>{tutor.email}</b>.</p>
-            <section className="ck-recibo" aria-label="Plano pago">
+            <section className="ck-heroB" aria-labelledby="ck-done-t">
+              <span className="ck-heroB-selo"><i><Check /></i>Pagamento concluído</span>
+              <h1 className="ck-h1" id="ck-done-t">Agora é só baixar o App Care.</h1>
+              <p className="ck-lead">{nomePet} já está protegido. A carteirinha e o atendimento 24h ficam no app.</p>
+              <Lojas />
+              <div className="ck-heroB-fone"><div><img src="/assets/lp/app-inicio.webp" alt={`Tela inicial do App Care com a carteirinha de ${nomePet}`} loading="lazy" /></div></div>
+            </section>
+            <ol className="ck-passosB">
+              <li><b>Baixe o App Care</b><span>Na App Store ou no Google Play.</span></li>
+              <li><b>Entre com seu CPF</b><span>Você cria a senha no primeiro acesso.</span></li>
+              <li><b>Veja a carteirinha</b><span>A de {nomePet} já está lá.</span></li>
+            </ol>
+            <details className="ck-reciboB">
+              <summary>Ver recibo do pagamento</summary>
+              <section className="ck-recibo" aria-label="Plano pago">
               <header><span className="ck-recibo-ok"><Check /></span><b>Plano pago</b><small>Pagamento confirmado</small></header>
               <dl>
                 <div><dt>Plano</dt><dd>{p.nome} · {nomePet}</dd></div>
@@ -256,11 +268,8 @@ export default function Checkout() {
                 <div><dt>Próxima cobrança</dt><dd className="ck-num">{proxCobranca}</dd></div>
               </dl>
             </section>
-            <ol className="ck-next-steps">
-              <li><b>Baixe o App Care</b><span>A carteirinha digital de {nomePet} já está lá.</span></li>
-              <li><b>Telemedicina em 24h</b><span>Fale com um veterinário a qualquer hora a partir de amanhã.</span></li>
-              <li><b>Consultas e vacinas em 30 dias</b><span>As demais coberturas são liberadas conforme as carências.</span></li>
-            </ol>
+              <p>Enviamos o contrato e os próximos passos para <b>{tutor.email}</b>.</p>
+            </details>
             <a href="#topo" className="btn btn-ink">Voltar ao site</a>
             <p className="ck-fine">Protótipo: nenhum dado foi enviado e nenhuma cobrança foi feita.</p>
           </motion.main>

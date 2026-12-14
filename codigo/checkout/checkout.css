@@ -183,3 +183,54 @@ body.ck-body { background: #F4F5F7; color: var(--ink); }
   .ck-desk { display: inline; }
   .ck-done { padding-top: 48px; }
 }
+
+/* 14/12: o splash fica na tela e, depois do check, mostra o convite para baixar o app */
+.ck-splash { cursor: default; overflow-y: auto; }
+.ck-splash-app { margin-top: 26px; width: min(100%, 420px); padding: 22px 20px 20px; border-radius: 24px; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); display: flex; flex-direction: column; align-items: center; gap: 14px; animation: ck-rise .55s 1.4s var(--ease-out, ease-out) both; }
+.ck-splash-app b { font-family: var(--f-display); font-weight: 600; font-size: 22px; letter-spacing: -.02em; }
+.ck-splash-app p { margin: -8px 0 0; font-size: 15px; color: rgba(255, 255, 255, .75); }
+.ck-splash-app .lojas { justify-content: center; }
+.ck-splash-seguir { margin-top: 18px; border: 0; background: none; color: #fff; font: inherit; font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 8px; animation: ck-rise .5s 1.6s var(--ease-out, ease-out) both; }
+.ck-done-app { width: 100%; margin: 8px 0 20px; padding: 18px; border-radius: 18px; background: var(--ink, #0F1B69); color: #fff; display: flex; flex-direction: column; gap: 12px; }
+.ck-done-app b { font-size: 17px; }
+.ck-done-app p { margin: -6px 0 0; font-size: 14px; color: rgba(255, 255, 255, .75); }
+
+/* 14/12 · proposta B: check em tela cheia (fica ~4 s) e depois a tela de concluído com o app em destaque */
+.ck-splash-barra { width: 160px; height: 4px; margin-top: 26px; border-radius: 4px; background: rgba(255, 255, 255, .18); overflow: hidden; animation: ck-rise .5s 1.1s var(--ease-out, ease-out) both; }
+.ck-splash-barra i { display: block; height: 100%; background: var(--teal); transform-origin: left; animation: ck-enche 4.2s linear forwards; }
+@keyframes ck-enche { from { transform: scaleX(0); } }
+.ck-heroB { width: 100%; margin-top: 4px; padding: 30px 20px 0; border-radius: 28px; text-align: center; color: #fff; overflow: hidden; background: radial-gradient(90% 70% at 50% 0%, #1F31A0 0%, #0F1B69 70%); }
+.ck-heroB-selo { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; background: rgba(255, 255, 255, .12); font-weight: 700; font-size: 13.5px; }
+.ck-heroB-selo i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--teal); }
+.ck-heroB-selo svg { width: 14px; height: 14px; }
+.ck-heroB .ck-h1 { margin-top: 14px; color: #fff; }
+.ck-heroB .ck-lead { color: rgba(255, 255, 255, .78); max-width: 440px; margin-inline: auto; }
+.ck-heroB .lojas { justify-content: center; margin-top: 20px; }
+.ck-heroB-fone { height: 240px; margin-top: 26px; overflow: hidden; }
+.ck-heroB-fone div { width: 220px; margin: 0 auto; aspect-ratio: 524 / 1133; padding: 8px; border-radius: 34px; background: #0A0F3D; box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .55), inset 0 0 0 2px rgba(255, 255, 255, .12); }
+.ck-heroB-fone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 27px; display: block; }
+.ck-passosB { list-style: none; counter-reset: p; width: 100%; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+.ck-passosB li { counter-increment: p; position: relative; padding: 15px 16px 15px 58px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; }
+.ck-passosB li::before { content: counter(p); position: absolute; left: 16px; top: 15px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--amber, #FFBE00); color: var(--ink); font-weight: 800; font-size: 14px; }
+.ck-passosB b { font-size: 16px; }
+.ck-passosB span { font-size: 14px; color: var(--muted); }
+.ck-reciboB { width: 100%; margin: 18px 0 8px; }
+.ck-reciboB summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.ck-reciboB .ck-recibo { margin-top: 8px; }
+.ck-reciboB p { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+
+/* 14/12 · Pix recorrente no celular: menos altura e um botão só embaixo */
+.ck-trocar { display: block; margin: 14px auto 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 6px; }
+@media (max-width: 899px) {
+  .ck-pix { grid-template-columns: 132px 1fr; justify-items: start; align-items: center; gap: 14px; padding: 14px; margin-bottom: 14px; }
+  .ck-pix-qr { width: 132px; padding: 6px; border-radius: 12px; }
+  .ck-pix-side { align-items: flex-start; text-align: left; gap: 6px; }
+  .ck-pix-valor b { font-size: 24px; }
+  .ck-pix-timer { padding: 4px 10px; font-size: 12.5px; }
+  .ck-pix-wait { font-size: 13px; }
+  .ck-pix ~ .ck-code { margin-bottom: 12px; }
+  .ck-how { gap: 4px; font-size: 14px; }
+  .ck-actions.is-pix .ck-actions-price, .ck-actions.is-pix .ck-back { display: none; }
+  .ck-actions.is-pix .ck-next { flex: 1; justify-content: center; }
+}
+@media (min-width: 900px) { .ck-trocar { display: none; } }

@@ -96,7 +96,7 @@ export function TelaPix({ valor, pet, dia }: { valor: number; pet: string; dia: 
   return (
     <>
       <h1 className="ck-h1">Autorize o Pix recorrente.</h1>
-      <p className="ck-lead">Autorize uma vez no app do banco e a mensalidade é paga sozinha todo mês.</p>
+      <p className="ck-lead">Autorize uma vez no app do banco e a mensalidade sai sozinha todo mês.</p>
       <div className="ck-pix">
         <div className="ck-pix-qr"><QR /></div>
         <div className="ck-pix-side">
@@ -144,9 +144,9 @@ export function TelaBoleto({ valor, email }: { valor: number; email: string }) {
 
 /* ── Abertura: compra confirmada ── */
 export function Splash({ plano, valor, onDone }: { plano: string; valor: number; onDone: () => void }) {
-  useEffect(() => { const t = setTimeout(onDone, 2800); return () => clearTimeout(t); }, [onDone]);
+  useEffect(() => { const t = setTimeout(onDone, 4200); return () => clearTimeout(t); }, [onDone]);
   return (
-    <div className="ck-splash" role="status" aria-live="assertive" onClick={onDone}>
+    <div className="ck-splash" role="dialog" aria-modal="true" aria-labelledby="ck-splash-t">
       <div className="ck-splash-ic">
         <span className="ck-splash-ring" /><span className="ck-splash-ring" />
         <svg viewBox="0 0 96 96" aria-hidden="true">
@@ -154,8 +154,10 @@ export function Splash({ plano, valor, onDone }: { plano: string; valor: number;
           <path d="M29 49.5l13 13L68 35" className="ck-splash-check" />
         </svg>
       </div>
-      <h1 className="ck-splash-t">Compra confirmada</h1>
+      <h1 className="ck-splash-t" id="ck-splash-t">Pagamento confirmado</h1>
       <p className="ck-splash-s">Plano {plano} pago · R$ {brl(valor)}/mês</p>
+      <div className="ck-splash-barra" aria-hidden="true"><i /></div>
+      <button type="button" className="ck-splash-seguir" onClick={onDone}>Continuar</button>
     </div>
   );
 }
