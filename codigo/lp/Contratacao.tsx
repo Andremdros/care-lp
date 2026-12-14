@@ -12,6 +12,17 @@ function Opcao({ on, onClick, children }: { on: boolean; onClick: () => void; ch
   );
 }
 
+/** Cão ou gato: ao escolher, o cartão ganha a cor do pet e a ilustração aparece acima do nome. */
+function OpcaoPet({ tipo, on, onClick }: { tipo: 'cao' | 'gato'; on: boolean; onClick: () => void }) {
+  return (
+    <button type="button" role="radio" aria-checked={on} className={`lp-po lp-pet lp-pet-${tipo}${on ? ' on' : ''}`} onClick={onClick}>
+      <span className="lp-pet-ilu">{tipo === 'cao' ? <img src="/assets/lp/sel-cao.webp" alt="" width={72} height={72} /> : <img src="/assets/lp/sel-gato.webp" alt="" width={72} height={72} />}</span>
+      <b>{tipo === 'cao' ? 'Cão' : 'Gato'}</b>
+      <span className="lp-po-radio" aria-hidden="true">{on && <svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>}</span>
+    </button>
+  );
+}
+
 const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 /** Tela cheia de contratação aberta pelo campo do nome do pet (não é modal: não fecha ao tocar fora).
@@ -75,8 +86,8 @@ export default function Contratacao({ pet: petInicial, faixaInicial, onClose }: 
               <fieldset className="lp-po-grupo">
                 <legend>É cão ou gato?</legend>
                 <div className="lp-po-2" role="radiogroup" aria-label="Espécie">
-                  <Opcao on={especie === 'cao'} onClick={() => setEspecie('cao')}>Cão</Opcao>
-                  <Opcao on={especie === 'gato'} onClick={() => setEspecie('gato')}>Gato</Opcao>
+                  <OpcaoPet tipo="cao" on={especie === 'cao'} onClick={() => setEspecie('cao')} />
+                  <OpcaoPet tipo="gato" on={especie === 'gato'} onClick={() => setEspecie('gato')} />
                 </div>
                 {tentou && erroEspecie && <small className="lp-sheet-erro" role="alert">{erroEspecie}</small>}
               </fieldset>

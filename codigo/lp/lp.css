@@ -505,3 +505,27 @@
 .lp-po-dica { margin: 10px 0 0; font-size: 13px; color: var(--ink60); }
 .lp-po-dica a { color: var(--navy); font-weight: 600; text-decoration: none; }
 #lp-sheet-t:focus { outline: none; }
+
+/* 14/12 · Cão/Gato: ao escolher, cartão preenchido com a cor do pet e ilustração acima do nome */
+.lp-pet { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 6px; min-height: 120px; padding: 14px 52px 16px 16px; transition: background-color .25s, box-shadow .25s; }
+.lp-pet b { font-size: 17px; }
+.lp-pet-ilu { display: block; height: 56px; transform: scale(.4) translateY(30px); transform-origin: left bottom; opacity: 0; transition: transform .35s cubic-bezier(.3, 1.5, .5, 1), opacity .2s; }
+.lp-pet.on .lp-pet-ilu { transform: none; opacity: 1; }
+.lp-pet .lp-po-radio { top: 16px; translate: 0 0; }
+.lp-pet-cao.on { background: var(--teal); box-shadow: inset 0 0 0 2px var(--teal); }
+.lp-pet-gato.on { background: var(--amber); box-shadow: inset 0 0 0 2px var(--amber); }
+.lp-pet.on .lp-po-radio { background: var(--navy); }
+@media (prefers-reduced-motion: reduce) { .lp-pet-ilu { transition: none; } }
+.lp-pet-ilu { transform: scale(.82); transform-origin: left bottom; opacity: .3; filter: grayscale(1); transition: transform .35s cubic-bezier(.3, 1.5, .5, 1), opacity .2s, filter .2s; }
+.lp-pet.on .lp-pet-ilu { transform: scale(1.08); opacity: 1; filter: none; }
+.lp-pet:not(.on):hover .lp-pet-ilu { opacity: .5; }
+
+/* 14/12 · seletor com as imagens geradas no Codex (3D) */
+.lp-pet { min-height: 132px; }
+.lp-pet-ilu { height: 72px; transform: scale(.86); transform-origin: left bottom; opacity: 1; filter: none; }
+.lp-pet-ilu img { display: block; width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(15, 27, 105, .16)); }
+.lp-pet:not(.on) .lp-pet-ilu { opacity: .9; }
+.lp-pet.on .lp-pet-ilu { transform: scale(1.12) rotate(-3deg); }
+.lp-pet:not(.on):hover .lp-pet-ilu { opacity: 1; }
+.lp-pet-ilu img { filter: none; }
+.lp-pet.on .lp-pet-ilu img { filter: drop-shadow(0 4px 0 rgba(15, 27, 105, .12)); }
