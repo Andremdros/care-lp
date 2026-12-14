@@ -3,7 +3,9 @@ import { PLANOS, FAIXAS, brl } from '../site/data';
 import { savePetName } from '../checkout/masks';
 import Contratacao from './Contratacao';
 import './lp.css';
-import PertoDeVoce, { BuscaRede } from './PertoDeVoce';
+import PertoDeVoce from './PertoDeVoce';
+// Rede credenciada em página própria (14/12): arquivo care-rede.html, ao lado da LP.
+const REDE = 'care-rede.html';
 import Whats from './Whats';
 
 /* Landing page aprovada (Figma "care", frame 157:876, modelo B). Rota #lp. */
@@ -41,7 +43,7 @@ function Header() {
         <nav className="lp-nav" aria-label="Principal">
           <button type="button" onClick={() => scrollTo('lp-planos')}>Planos</button>
           <a href="#como-funciona">Como funciona</a>
-          <a href="#rede-credenciada">Rede credenciada</a>
+          <a href={REDE}>Rede credenciada</a>
           <a href="#empresas">Para empresas</a>
           <a href="#duvidas">Dúvidas</a>
         </nav>
@@ -334,7 +336,7 @@ function Footer() {
       <p className="lp-footer-sign">Cuidar é Amar!</p>
       <nav aria-label="Rodapé">
         <button type="button" onClick={() => scrollTo('lp-planos')}>Planos</button>
-        <a href="#rede-credenciada">Rede credenciada</a>
+        <a href={REDE}>Rede credenciada</a>
         <a href="#duvidas">Dúvidas</a>
         <a href="#contratar">Contratar</a>
       </nav>
@@ -359,7 +361,6 @@ export default function LP() {
       <Header />
       <main>
         <Hero onOpen={setPet} />
-        <BuscaRede />
         <Marquee />
         <Bento />
         <hr className="lp-rule" />

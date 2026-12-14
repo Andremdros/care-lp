@@ -203,7 +203,7 @@ export default function PertoDeVoce() {
 
           {st.fase === 'ok' && <Resultado st={st} refDiv={res} />}
 
-          <a className="pv-mapa" href="#rede-credenciada">Ver todas no mapa</a>
+          <a className="pv-mapa" href="care-rede.html">Ver todas no mapa</a>
         </div>
       </div>
     </section>
@@ -227,7 +227,7 @@ export function BuscaRede() {
         <div className="br-res">
           {st.fase === 'erro' ? <p className="pv-erro" role="alert">{st.msg}</p> : <Resultado st={st} />}
           <div className="br-res-acoes">
-            <a className="pv-mapa" href="#rede-credenciada">Ver todas no mapa</a>
+            <a className="pv-mapa" href="care-rede.html">Ver todas no mapa</a>
             <button type="button" className="br-fechar" onClick={() => { setSt({ fase: 'inicio' }); setT(''); }}>Fechar</button>
           </div>
         </div>

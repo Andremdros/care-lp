@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { Lockup, Plus, Arrow, WhatsApp } from '../components/Brand';
+import { Arrow, WhatsApp } from '../components/Brand';
 import { CLINICAS, TIPO, km, fmtKm, localizar, minhaLocalizacao, rotaUrl, telUrl, zapUrl, enderecoLinha, type Clinica, type Ponto } from './geo';
 import './rede.css';
 
@@ -12,7 +12,10 @@ const ESPEC = (() => {
   for (const c of CLINICAS) for (const e of c.especialidades) n.set(e, (n.get(e) || 0) + 1);
   return [...n].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([e]) => e).sort((a, b) => a.localeCompare(b, 'pt'));
 })();
+// Página própria (care-rede.html): o logo e "Planos" voltam para a LP, que fica ao lado.
+const LP = 'care-lp.html';
 const PAGINA = 24;
+const porTipo = CLINICAS.reduce((n, c) => ({ ...n, [c.tipo]: (n[c.tipo] || 0) + 1 }), { clinica: 0, laboratorio: 0, imagem: 0 } as Record<string, number>);
 
 const Pin = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -88,15 +91,25 @@ export default function RedeCredenciada() {
 
   return (
     <div className="rd">
-      <header className="rd-top">
-        <a href="#lp" aria-label="Care Saúde Animal, voltar ao início"><Lockup variant="ink" height={28} /></a>
-        <a href="#contratar" className="btn btn-sm btn-ink">Contratar</a>
+      <header className="rd-header">
+        <div className="rd-bar">
+          <a href={LP} className="rd-logo" aria-label="Care Saúde Animal, voltar ao início"><img src="/assets/lp/logo.webp" alt="Care" width={88} height={30} /></a>
+          <nav className="rd-nav" aria-label="Principal">
+            <a href={LP}>Planos</a>
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#rede-credenciada" aria-current="page">Rede credenciada</a>
+            <a href="#empresas">Para empresas</a>
+            <a href="#duvidas">Dúvidas</a>
+          </nav>
+          <a href="#contratar" className="rd-cta">Contratar</a>
+        </div>
       </header>
 
       <section className="rd-hero" aria-labelledby="rd-h1">
-        <div className="rd-hero-in">
-          <p className="rd-kicker"><Plus size={14} /> Rede credenciada</p>
-          <h1 id="rd-h1" className="rd-h1">A clínica Care mais perto de você.</h1>
+        <div className="rd-hero-copy">
+          <p className="rd-kicker">Rede credenciada Care</p>
+          <h1 id="rd-h1" className="rd-h1">A clínica Care <em>mais perto de você</em></h1>
+          <p className="rd-sub"><b>{CLINICAS.length} locais</b> em {CIDADES.size} cidades, {total24} com atendimento 24h.</p>
           <form className="rd-search" onSubmit={buscar} role="search">
             <label className="rd-field">
               <Pin />
@@ -108,9 +121,19 @@ export default function RedeCredenciada() {
             </button>
           </form>
           {erro && <p className="rd-erro" role="alert">{erro}</p>}
-          <ul className="rd-stats" aria-label="Números da rede">
-            <li><b>{CLINICAS.length}</b> locais</li><li><b>{CIDADES.size}</b> cidades</li><li><b>{total24}</b> com 24h</li>
-          </ul>
+        </div>
+        <div className="rd-hero-art">
+          <img src="/assets/lp/paw-teal.svg" alt="" className="rd-paw rd-paw-a" aria-hidden="true" />
+          <img src="/assets/lp/paw-teal.svg" alt="" className="rd-paw rd-paw-b" aria-hidden="true" />
+          <div className="rd-hero-card">
+            <img className="rd-hero-pets" src="/assets/duo-cut.webp" alt="Cachorro e gato abraçados" width={868} height={1100} />
+            <dl className="rd-resumo" aria-label="Rede Care em números">
+              <div className="rd-resumo-total"><dt>Rede Care</dt><dd>{CLINICAS.length} locais</dd></div>
+              <div><dt>Clínicas veterinárias</dt><dd>{porTipo.clinica}</dd></div>
+              <div><dt>Atendimento 24h</dt><dd>{total24}</dd></div>
+              <div><dt>Laboratórios e imagem</dt><dd>{porTipo.laboratorio + porTipo.imagem}</dd></div>
+            </dl>
+          </div>
         </div>
       </section>
 
