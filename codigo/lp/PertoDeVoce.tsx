@@ -80,6 +80,8 @@ function CampoCidade({ id, valor, setValor, onBuscar, placeholder, classe, botao
   );
 }
 
+const IconeRota = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2-7.5L3 11.5Z" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" /></svg>;
+const IconeTel = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 5.2 5.2l1.4-2.1 4.2 1.6V17a2.5 2.5 0 0 1-2.7 2.5C9.4 18.9 5.1 14.6 4.5 8.2A2.5 2.5 0 0 1 5 3.5Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg>;
 const Pino = () => <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" /></svg>;
 
 /** Estado e funções de busca, usados pelo bloco e pela barra do topo. */
@@ -121,8 +123,8 @@ function Resultado({ st, refDiv }: { st: Extract<Estado, { fase: 'ok' }>; refDiv
             <p className="pv-meta">{TIPO[c.tipo]}{c.h24 && <em>24 horas</em>}</p>
             <p className="pv-end">{enderecoLinha(c)} · {c.endereco.cidade}/{c.endereco.uf}</p>
             <div className="pv-acoes">
-              <a href={rotaUrl(c)} target="_blank" rel="noopener noreferrer">Ver rota</a>
-              {c.tel && <a href={telUrl(c)}>Ligar</a>}
+              <a className="pv-rota" href={rotaUrl(c)} target="_blank" rel="noopener noreferrer"><IconeRota />Ver rota</a>
+              {c.tel && <a className="pv-ligar" href={telUrl(c)}><IconeTel />Ligar</a>}
             </div>
           </li>
         ))}
