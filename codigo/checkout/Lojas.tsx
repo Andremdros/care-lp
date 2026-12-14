@@ -1,8 +1,8 @@
 /* Botões de download do App Care (pedido de 14/12). Links oficiais, tirados do site público da Care. */
 import './lojas.css';
 
-export const APP_STORE = 'https://apps.apple.com/app/care-plano-de-saude-animal/id1627036899';
-export const GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.pettech.care';
+export const APP_STORE = 'https://apps.apple.com/us/app/care-plano-de-saude-animal/id6746734717';
+export const GOOGLE_PLAY = 'https://play.google.com/store/search?q=care+plano+de+saude+animal&c=apps';
 
 export default function Lojas({ tom = 'escuro' }: { tom?: 'escuro' | 'claro' }) {
   return (
