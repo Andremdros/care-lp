@@ -42,21 +42,31 @@ export function TelaCartao({ c, set, err, valor, children }: {
 }) {
   const num = c.numero.padEnd(19, '•').replace(/(\d{4}|•{4}) ?/g, '$1 ').trim();
   const bandeira = c.numero.startsWith('4') ? 'VISA' : /^5[1-5]/.test(c.numero) ? 'mastercard' : '';
+  const [verso, setVerso] = useState(false); // 14/12: o cartão gira para mostrar o verso quando a pessoa vai digitar o CVV
   return (
     <>
       <h1 className="ck-h1">Dados do cartão.</h1>
       <p className="ck-lead">A cobrança de R$ {brl(valor)} se repete todo mês, no mesmo cartão.</p>
-      <div className="ck-card" aria-hidden="true">
-        <span className="ck-card-chip" />
-        <span className="ck-card-brand">{bandeira || 'crédito'}</span>
-        <span className="ck-card-num ck-num">{num}</span>
-        <span className="ck-card-foot"><span>{c.nome.toUpperCase() || 'NOME NO CARTÃO'}</span><span className="ck-num">{c.validade || 'MM/AA'}</span></span>
+      <div className="ck-card-3d" aria-hidden="true">
+        <div className={`ck-card-gira${verso ? ' virado' : ''}`}>
+          <div className="ck-card">
+            <span className="ck-card-chip" />
+            <span className="ck-card-brand">{bandeira || 'crédito'}</span>
+            <span className="ck-card-num ck-num">{num}</span>
+            <span className="ck-card-foot"><span>{c.nome.toUpperCase() || 'NOME NO CARTÃO'}</span><span className="ck-num">{c.validade || 'MM/AA'}</span></span>
+          </div>
+          <div className="ck-card ck-card-verso">
+            <span className="ck-card-tarja" />
+            <span className="ck-card-ass"><small>CVV</small><b className="ck-num">{(c.cvv || '').padEnd(3, '•')}</b></span>
+            <span className="ck-card-verso-brand">{bandeira || 'crédito'}</span>
+          </div>
+        </div>
       </div>
       {children('Número do cartão', err('numero'), <input inputMode="numeric" autoComplete="cc-number" value={c.numero} onChange={set('numero', maskCartao)} placeholder="0000 0000 0000 0000" />)}
       {children('Nome impresso no cartão', err('nomeCartao'), <input autoComplete="cc-name" value={c.nome} onChange={set('nome')} placeholder="Como aparece no cartão" />)}
       <div className="ck-row2">
         {children('Validade', err('validade'), <input inputMode="numeric" autoComplete="cc-exp" value={c.validade} onChange={set('validade', maskValidade)} placeholder="MM/AA" />)}
-        {children('CVV', err('cvv'), <input inputMode="numeric" autoComplete="cc-csc" value={c.cvv} onChange={set('cvv', maskCvv)} placeholder="123" />)}
+        {children('CVV', err('cvv'), <input inputMode="numeric" autoComplete="cc-csc" value={c.cvv} onChange={set('cvv', maskCvv)} onFocus={() => setVerso(true)} onBlur={() => setVerso(false)} placeholder="123" />)}
       </div>
       <p className="ck-fine ck-fine-lock">Pagamento processado com segurança pela Asaas. A Care não guarda os dados do seu cartão.</p>
     </>

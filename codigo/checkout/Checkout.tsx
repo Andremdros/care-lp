@@ -23,12 +23,21 @@ function faixaDoEndereco(): number | null {
   return Number.isInteger(n) && n >= 0 && n < FAIXAS.length ? n : null;
 }
 
+/** Espécie vinda da contratação da LP (#contratar/plano/faixa/especie), se houver. */
+function especieDoEndereco(): Especie | null {
+  const e = location.hash.split('/')[3];
+  return e === 'cao' || e === 'gato' ? e : null;
+}
+
 function planoDoEndereco() {
   const s = location.hash.split('/')[1];
   const i = PLANOS.findIndex(p => slug(p.nome) === s);
   return i >= 0 ? i : PLANOS.findIndex(p => p.recomendado);
 }
 
+const IcCartao = () => <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.8" /><path d="M2.5 9.5h19" stroke="currentColor" strokeWidth="2.2" /><path d="M6 15h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>;
+const IcBoleto = () => <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M3.5 5v14M6.5 5v14M9 5v14M12.5 5v14M15 5v14M18.5 5v14M20.5 5v14" stroke="currentColor" strokeWidth="1.6" /><path d="M6.5 5v14M12.5 5v14M18.5 5v14" stroke="currentColor" strokeWidth="2.6" /></svg>;
+const IcPix = () => <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M12 2.8 6.9 7.9c.9 0 1.8.4 2.4 1l2.7 2.7 2.7-2.7c.6-.6 1.5-1 2.4-1L12 2.8ZM12 21.2l-5.1-5.1c.9 0 1.8-.4 2.4-1l2.7-2.7 2.7 2.7c.6.6 1.5 1 2.4 1L12 21.2ZM4.6 10.2 2.8 12l1.8 1.8h2.3c.5 0 1-.2 1.4-.6L10.6 12l-2.3-1.2c-.4-.4-.9-.6-1.4-.6H4.6ZM19.4 10.2 21.2 12l-1.8 1.8h-2.3c-.5 0-1-.2-1.4-.6L13.4 12l2.3-1.2c.4-.4.9-.6 1.4-.6h2.3Z" fill="currentColor" /></svg>;
 const Check = () => <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const Lock = () => <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></g></svg>;
 
@@ -52,7 +61,8 @@ function Option({ on, onClick, children, className = '' }: { on: boolean; onClic
 
 /** Página de contratação (venda) em 4 passos. Protótipo: nada é enviado nem cobrado. */
 export default function Checkout() {
-  const [passo, setPasso] = useState(0);
+  // Veio da contratação da LP com o pet e o plano escolhidos: começa direto nos dados do tutor.
+  const [passo, setPasso] = useState(() => (especieDoEndereco() && faixaDoEndereco() !== null && readPetName().trim().length >= 2 ? 2 : 0));
   const [fase, setFase] = useState<Fase>('form');
   const [processando, setProcessando] = useState(false);
   const [cartao, setCartao] = useState<Cartao>(CARTAO_VAZIO);
@@ -61,7 +71,7 @@ export default function Checkout() {
   const top = useRef<HTMLDivElement>(null);
 
   const [pet, setPet] = useState(readPetName);
-  const [especie, setEspecie] = useState<Especie | null>(null);
+  const [especie, setEspecie] = useState<Especie | null>(especieDoEndereco);
   const [faixa, setFaixa] = useState<number | null>(faixaDoEndereco);
   const [plano, setPlano] = useState(planoDoEndereco);
   const [tutor, setTutor] = useState({ nome: '', email: '', cel: '', cpf: '' });
@@ -107,6 +117,12 @@ export default function Checkout() {
     window.setTimeout(() => { setProcessando(false); setFase('splash'); }, 1400);
   };
   const fimSplash = useCallback(() => setFase('done'), []);
+  /** Voltar do topo: volta um passo; no primeiro passo (ou depois de pago) volta para a página da LP. */
+  const voltar = () => {
+    if (done || (passo === 0 && fase === 'form')) { location.hash = '#lp'; return; }
+    if (fase === 'pagar') { setFase('form'); return; }
+    setPasso(passo - 1);
+  };
   const setC = (k: keyof Cartao, mask?: (v: string) => string) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setCartao(c => ({ ...c, [k]: mask ? mask(e.target.value) : e.target.value }));
   const proxCobranca = useMemo(() => { const d = new Date(); d.setMonth(d.getMonth() + 1, dia); return d.toLocaleDateString('pt-BR'); }, [dia]);
@@ -132,8 +148,12 @@ export default function Checkout() {
   return (
     <div className="ck">
       <header className="ck-top">
-        <a href="#topo" aria-label="Voltar ao site da Care"><Lockup variant="ink" height={28} /></a>
-        <span className="ck-secure"><Lock /> Ambiente seguro</span>
+        <button type="button" className="ck-voltar" onClick={voltar} disabled={processando}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          Voltar
+        </button>
+        <a href="#lp" className="ck-top-logo" aria-label="Care, ir para a página inicial"><Lockup variant="ink" height={28} /></a>
+        <span className="ck-secure" title="Ambiente seguro"><Lock /><span className="ck-secure-t">Ambiente seguro</span></span>
       </header>
 
       <div className="ck-wrap" ref={top}>
@@ -214,10 +234,10 @@ export default function Checkout() {
                   {passo === 3 && fase === 'form' && (
                     <>
                       <h1 className="ck-h1">Como prefere pagar?</h1>
-                      <div className="ck-col" role="radiogroup">
-                        <Option on={pag === 'cartao'} onClick={() => setPag('cartao')}><b>Cartão de crédito</b><small>Cobrança automática todo mês</small></Option>
-                        <Option on={pag === 'boleto'} onClick={() => setPag('boleto')}><b>Boleto</b><small>Também fica no App Care</small></Option>
-                        <Option on={pag === 'pix'} onClick={() => setPag('pix')}><b>Pix recorrente</b><small>Autorize uma vez no app do banco e a mensalidade é paga sozinha todo mês</small></Option>
+                      <div className="ck-col ck-pags" role="radiogroup" aria-label="Forma de pagamento">
+                        <Option on={pag === 'cartao'} onClick={() => setPag('cartao')} className="ck-pag"><span className="ck-pag-ic"><IcCartao /></span><span className="ck-pag-txt"><b>Cartão de crédito</b><small>Cobrança automática todo mês</small></span></Option>
+                        <Option on={pag === 'boleto'} onClick={() => setPag('boleto')} className="ck-pag"><span className="ck-pag-ic"><IcBoleto /></span><span className="ck-pag-txt"><b>Boleto</b><small>Também fica no App Care</small></span></Option>
+                        <Option on={pag === 'pix'} onClick={() => setPag('pix')} className="ck-pag"><span className="ck-pag-ic"><IcPix /></span><span className="ck-pag-txt"><b>Pix recorrente</b><small>Autorize uma vez e a mensalidade sai sozinha</small></span></Option>
                       </div>
                       <fieldset className="ck-group">
                         <legend className="ck-label">Dia do vencimento</legend>
@@ -238,7 +258,6 @@ export default function Checkout() {
 
               <div className={`ck-actions${fase === 'pagar' && pag === 'pix' ? ` is-pix${copiou ? '' : ' is-espera'}` : ''}`}>
                 <span className="ck-actions-price"><small>{p.nome}</small><b className="ck-num">R$ {brl(preco)}<i>/mês</i></b></span>
-                {passo > 0 && <button type="button" className="ck-back" disabled={processando} onClick={() => (fase === 'pagar' ? setFase('form') : setPasso(passo - 1))}>Voltar</button>}
                 <button type="button" className={`btn btn-amber ck-next${processando ? ' is-busy' : ''}`} onClick={avancar} disabled={processando} aria-busy={processando}>
                   {processando ? <><span className="ck-spin" aria-hidden="true" />Confirmando…</> : passo < 3 ? <>Continuar <Arrow /></> : fase === 'form' ? <>Ir para o pagamento <Arrow /></> : rotuloPagar}
                 </button>
@@ -272,7 +291,7 @@ export default function Checkout() {
             </section>
               <p>Enviamos o contrato e os próximos passos para <b>{tutor.email}</b>.</p>
             </details>
-            <a href="#topo" className="btn btn-ink">Voltar ao site</a>
+            <a href="#lp" className="btn btn-ink">Voltar ao site</a>
             <p className="ck-fine">Protótipo: nenhum dado foi enviado e nenhuma cobrança foi feita.</p>
           </motion.main>
         )}

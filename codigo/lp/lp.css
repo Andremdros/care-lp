@@ -476,3 +476,32 @@
   .lp-footer nav { justify-self: end; margin: 0; }
   .lp-footer-legal { grid-column: 1 / -1; }
 }
+
+/* 14/12 · contratação em 2 etapas: dados do pet, depois o plano (sem a idade) */
+.lp-sheet-pet { display: grid; gap: 20px; }
+.lp-sheet-pet .lp-sheet-head { padding-bottom: 0; }
+.lp-sheet-campo { display: grid; gap: 8px; font-weight: 600; font-size: 15px; }
+.lp-sheet-campo input { height: 52px; padding: 0 16px; border: 0; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px #DCE3EA; font: inherit; font-weight: 500; font-size: 16px; color: var(--navy); }
+.lp-sheet-campo input:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--teal); }
+.lp-sheet-campo input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #C8382F; }
+.lp-sheet-campo small, .lp-sheet-erro { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: #C8382F; }
+.lp-sheet-pet .lp-sheet-idade { margin: 0; width: 100%; }
+.lp-sheet-head .lp-sheet-note { margin-top: 8px; }
+.lp-sheet-go-full { width: 100%; justify-content: center; border: 0; cursor: pointer; }
+
+/* 14/12 · "Conte sobre o pet" no mesmo visual do passo 1 da compra (cartões com círculo) */
+.lp-sheet-pet { gap: 18px; }
+.lp-sheet-campo span { font-size: 14px; }
+.lp-po-grupo { border: 0; margin: 0; padding: 0; min-width: 0; }
+.lp-po-grupo legend { padding: 0; margin-bottom: 10px; font-weight: 600; font-size: 14px; }
+.lp-po-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lp-po-col { display: flex; flex-direction: column; gap: 10px; }
+.lp-po { position: relative; width: 100%; display: flex; align-items: center; min-height: 56px; padding: 16px 52px 16px 16px; border: 0; border-radius: 16px; background: #fff; color: var(--navy); text-align: left; cursor: pointer; box-shadow: inset 0 0 0 1.5px #E3E7EE; transition: box-shadow .2s; }
+.lp-po b { font-size: 16px; font-weight: 600; }
+.lp-po.on { box-shadow: inset 0 0 0 2px var(--navy); }
+.lp-po:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.lp-po-radio { position: absolute; right: 16px; top: 50%; translate: 0 -50%; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px rgba(15, 27, 105, .25); color: #fff; }
+.lp-po.on .lp-po-radio { background: var(--navy); box-shadow: none; }
+.lp-po-dica { margin: 10px 0 0; font-size: 13px; color: var(--ink60); }
+.lp-po-dica a { color: var(--navy); font-weight: 600; text-decoration: none; }
+#lp-sheet-t:focus { outline: none; }

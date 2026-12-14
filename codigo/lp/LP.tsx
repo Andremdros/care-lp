@@ -35,7 +35,7 @@ function Header() {
   return (
     <header className="lp-header">
       <div className="lp-bar">
-        <a href="#lp" className="lp-logo" aria-label="Care Saúde Animal, início" onClick={e => { e.preventDefault(); scrollTo('lp-topo'); }}>
+        <a href="#lp" className="lp-logo" aria-label="Care Saúde Animal, início" onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
           <img src="/assets/lp/logo.webp" alt="Care" width={88} height={30} />
         </a>
         <nav className="lp-nav" aria-label="Principal">
