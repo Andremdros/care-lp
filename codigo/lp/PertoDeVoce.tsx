@@ -82,12 +82,9 @@ function CampoCidade({ id, valor, setValor, onBuscar, placeholder, classe, botao
 
 const Pino = () => <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" /></svg>;
 
-export default function PertoDeVoce() {
+/** Estado e funções de busca, usados pelo bloco e pela barra do topo. */
+function useBusca() {
   const [st, setSt] = useState<Estado>({ fase: 'inicio' });
-  const [texto, setTexto] = useState('');
-  const [uf, setUf] = useState<string | null>(null);
-  const res = useRef<HTMLDivElement>(null);
-
   const buscar = async (fonte: () => Promise<Ponto>, cidade?: string) => {
     setSt({ fase: 'buscando' });
     try {
@@ -102,6 +99,44 @@ export default function PertoDeVoce() {
     const cidade = CIDADES.find(c => norm(c.nome) === norm(t));
     buscar(() => localizar(t), cidade?.nome);
   };
+  return { st, setSt, buscar, buscarTexto };
+}
+
+/** Lista das 3 clínicas mais próximas (mesmo visual nos dois lugares). */
+function Resultado({ st, refDiv }: { st: Extract<Estado, { fase: 'ok' }>; refDiv?: React.Ref<HTMLDivElement> }) {
+  return (
+    <div className="pv-res" aria-live="polite" ref={refDiv}>
+      <p className="pv-origem">
+        {st.naCidade
+          ? <>Em <b>{st.origem.rotulo}</b>: {st.naCidade} {st.naCidade === 1 ? 'lugar credenciado' : 'lugares credenciados'}. Os 3 mais centrais:</>
+          : <>Mais perto de <b>{st.origem.rotulo.toLowerCase() === 'sua localização' ? 'você' : st.origem.rotulo}</b></>}
+      </p>
+      <ol className="pv-lista">
+        {st.lista.map(c => (
+          <li key={c.id}>
+            <div className="pv-top">
+              <b>{c.nome}</b>
+              <span className="pv-km">{dist(c.d)}</span>
+            </div>
+            <p className="pv-meta">{TIPO[c.tipo]}{c.h24 && <em>24 horas</em>}</p>
+            <p className="pv-end">{enderecoLinha(c)} · {c.endereco.cidade}/{c.endereco.uf}</p>
+            <div className="pv-acoes">
+              <a href={rotaUrl(c)} target="_blank" rel="noopener noreferrer">Ver rota</a>
+              {c.tel && <a href={telUrl(c)}>Ligar</a>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      {st.lista[0] && st.lista[0].d > 50 && <p className="pv-longe">A rede Care ainda está crescendo na sua região. A clínica mais próxima fica a {dist(st.lista[0].d)}.</p>}
+    </div>
+  );
+}
+
+export default function PertoDeVoce() {
+  const { st, buscar, buscarTexto } = useBusca();
+  const [texto, setTexto] = useState('');
+  const [uf, setUf] = useState<string | null>(null);
+  const res = useRef<HTMLDivElement>(null);
   const buscarCidade = (nome: string) => { setTexto(nome); buscarTexto(nome); };
 
   // Pedidos vindos da barra do topo (BuscaRede).
@@ -164,32 +199,7 @@ export default function PertoDeVoce() {
 
           {st.fase === 'erro' && <p className="pv-erro" role="alert">{st.msg}</p>}
 
-          {st.fase === 'ok' && (
-            <div className="pv-res" aria-live="polite" ref={res}>
-              <p className="pv-origem">
-                {st.naCidade
-                  ? <>Em <b>{st.origem.rotulo}</b>: {st.naCidade} {st.naCidade === 1 ? 'lugar credenciado' : 'lugares credenciados'}. Os 3 mais centrais:</>
-                  : <>Mais perto de <b>{st.origem.rotulo.toLowerCase() === 'sua localização' ? 'você' : st.origem.rotulo}</b></>}
-              </p>
-              <ol className="pv-lista">
-                {st.lista.map(c => (
-                  <li key={c.id}>
-                    <div className="pv-top">
-                      <b>{c.nome}</b>
-                      <span className="pv-km">{dist(c.d)}</span>
-                    </div>
-                    <p className="pv-meta">{TIPO[c.tipo]}{c.h24 && <em>24 horas</em>}</p>
-                    <p className="pv-end">{enderecoLinha(c)} · {c.endereco.cidade}/{c.endereco.uf}</p>
-                    <div className="pv-acoes">
-                      <a href={rotaUrl(c)} target="_blank" rel="noopener noreferrer">Ver rota</a>
-                      {c.tel && <a href={telUrl(c)}>Ligar</a>}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              {st.lista[0] && st.lista[0].d > 50 && <p className="pv-longe">A rede Care ainda está crescendo na sua região. A clínica mais próxima fica a {dist(st.lista[0].d)}.</p>}
-            </div>
-          )}
+          {st.fase === 'ok' && <Resultado st={st} refDiv={res} />}
 
           <a className="pv-mapa" href="#rede-credenciada">Ver todas no mapa</a>
         </div>
@@ -198,17 +208,28 @@ export default function PertoDeVoce() {
   );
 }
 
-/** Barra curta logo depois do topo: um campo só, "Onde tem rede Care?". */
+/** Barra curta logo depois do topo: um campo só, "Onde tem rede Care?".
+    O resultado aparece aqui mesmo, sem rolar a página. */
 export function BuscaRede() {
   const [t, setT] = useState('');
+  const { st, setSt, buscar, buscarTexto } = useBusca();
   return (
     <section className="br" aria-labelledby="br-t">
       <div className="br-in">
         <p className="br-t" id="br-t"><Pino /><span>Onde tem rede Care?<small>{TOTAL} lugares credenciados em {ESTADOS.length} estados</small></span></p>
-        <CampoCidade id="br-q" classe="br-form" valor={t} setValor={setT} onBuscar={v => pedirBusca({ texto: v })} placeholder="Digite sua cidade ou CEP"
-          botao={<button type="submit" aria-label="Buscar clínicas"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>} />
-        <button type="button" className="br-gps" onClick={() => pedirBusca({ gps: true })}><Pino />Perto de mim</button>
+        <CampoCidade id="br-q" classe="br-form" valor={t} setValor={setT} onBuscar={buscarTexto} placeholder="Digite sua cidade ou CEP"
+          botao={<button type="submit" aria-label="Buscar clínicas" disabled={st.fase === 'buscando'}><svg viewBox="0 0 18 18" width="18" height="18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>} />
+        <button type="button" className="br-gps" onClick={() => buscar(minhaLocalizacao)} disabled={st.fase === 'buscando'}><Pino />{st.fase === 'buscando' ? 'Procurando…' : 'Perto de mim'}</button>
       </div>
+      {(st.fase === 'ok' || st.fase === 'erro') && (
+        <div className="br-res">
+          {st.fase === 'erro' ? <p className="pv-erro" role="alert">{st.msg}</p> : <Resultado st={st} />}
+          <div className="br-res-acoes">
+            <a className="pv-mapa" href="#rede-credenciada">Ver todas no mapa</a>
+            <button type="button" className="br-fechar" onClick={() => { setSt({ fase: 'inicio' }); setT(''); }}>Fechar</button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

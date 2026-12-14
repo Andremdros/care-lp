@@ -74,10 +74,22 @@
 .br-gps svg { width: 16px; height: 16px; color: var(--amber); }
 .br-gps:hover { background: rgba(255, 255, 255, .1); }
 
+
+/* Resultado dentro da barra do topo (sem rolar a página) */
+.br-res { max-width: 1280px; margin: 14px auto 2px; padding: 16px; border-radius: 24px; background: #fff; color: var(--ink); animation: br-in .25s ease-out; }
+@keyframes br-in { from { opacity: 0; transform: translateY(-6px); } }
+.br-res .pv-lista { margin-top: 10px; }
+.br-res-acoes { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.br-fechar { border: 0; background: none; color: var(--ink); font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 6px; }
+.br-gps:disabled, .br-form > button:disabled { opacity: .7; cursor: progress; }
+@media (prefers-reduced-motion: reduce) { .br-res { animation: none; } }
+
 @media (min-width: 900px) {
   .br { padding: 18px 40px; }
   .br-in { grid-template-columns: auto minmax(320px, 480px) auto; justify-content: center; gap: 28px; }
   .br-t { grid-column: auto; font-size: 19px; }
+  .br-res { max-width: 1040px; margin-top: 16px; padding: 20px 24px; }
+  .br-res .pv-lista { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (min-width: 900px) {
